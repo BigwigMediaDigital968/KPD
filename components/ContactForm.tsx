@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import axios from "axios";
 import type { AxiosError } from "axios";
 import Link from "next/link";
@@ -28,6 +28,7 @@ export default function ContactForm({ onDone, autoFocus, compact }: ContactFormP
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", purpose: "", message: "" });
 
   const api = process.env.NEXT_PUBLIC_API_BASE;
+  const hintId = useId();
   const field = `w-full rounded-xl bg-[#f4f6fa] px-4 ${compact ? "py-3" : "py-3.5"} text-gray-900 placeholder:text-gray-500 outline-none focus:ring-2 focus:ring-[var(--primary-color)]`;
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
@@ -112,7 +113,7 @@ export default function ContactForm({ onDone, autoFocus, compact }: ContactFormP
             <textarea
               name="message"
               aria-label="Your requirements"
-              aria-describedby="message-hint"
+              aria-describedby={hintId}
               placeholder="Tell us your requirements: area, budget, size"
               value={formData.message}
               onChange={handleChange}
@@ -121,7 +122,7 @@ export default function ContactForm({ onDone, autoFocus, compact }: ContactFormP
               required
               className={`${field} resize-y`}
             />
-            <p id="message-hint" className="mt-1.5 text-xs text-gray-500">
+            <p id={hintId} className="mt-1.5 text-xs text-gray-500">
               At least 50 characters ({formData.message.length}/50)
             </p>
           </div>

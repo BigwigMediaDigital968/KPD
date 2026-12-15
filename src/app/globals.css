@@ -82,89 +82,92 @@ select:disabled {
   overflow-y: auto;
 }
 
+/* ── Blog article body (HTML from the CMS) ────────────────────────── */
 .blog-content {
-  margin: 0 auto;
-  padding: 2rem 1rem;
-  line-height: 1.5;
-  font-size: 1rem;
+  color: #374151;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  overflow-wrap: break-word;
 }
-
-.blog-content h1 {
-  font-size: 2.25rem;
-  font-weight: 700;
-  margin-top: 2rem;
-  margin-bottom: 1rem;
-}
-
-.blog-content h2 {
-  font-size: 2rem;
-  font-weight: 500;
-  margin-top: 1.5rem;
-  margin-bottom: 0.75rem;
-}
-
-.blog-content h3 {
-  font-size: 1.5rem;
-  font-weight: 500;
-  margin-top: 1.25rem;
-  margin-bottom: 0.5rem;
-}
+.blog-content > :first-child { margin-top: 0; }
+.blog-content h1,
+.blog-content h2,
+.blog-content h3,
 .blog-content h4 {
-  font-size: 1.25rem;
+  font-family: var(--font-noto-serif), Georgia, serif;
   font-weight: 500;
-  margin-top: 1rem;
-  margin-bottom: 0.5rem;
+  color: #111827;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
 }
-
-.blog-content p {
-  margin-top: 1rem;
-  margin-bottom: 1rem;
-  font-size: 1rem;
-}
-
+.blog-content h1 { font-size: 2.25rem; margin: 2.5rem 0 1rem; }
+.blog-content h2 { font-size: 1.875rem; margin: 2.5rem 0 0.75rem; }
+.blog-content h3 { font-size: 1.5rem; margin: 2rem 0 0.5rem; }
+.blog-content h4 { font-size: 1.25rem; margin: 1.5rem 0 0.5rem; }
+.blog-content p { margin: 1rem 0; }
+.blog-content strong { color: #111827; }
 .blog-content ul,
-.blog-content ol {
-  padding-left: 1.5rem;
-  margin: 1rem 0;
-}
-
-.blog-content li {
-  margin-bottom: 0.5rem;
-}
-
+.blog-content ol { padding-left: 1.5rem; margin: 1rem 0; }
+.blog-content ul { list-style-type: disc; }
+.blog-content ol { list-style-type: decimal; }
+.blog-content li { margin-bottom: 0.5rem; }
+.blog-content li::marker { color: #14469d; }
 .blog-content a {
-  color: #1155cc; /* Tailwind blue-600 */
-  text-decoration: none;
+  color: #14469d;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
-
+.blog-content a:hover { color: #0b2a5e; }
+.blog-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 20px;
+  margin: 1.5rem 0;
+}
 .blog-content blockquote {
-  border-left: 4px solid #d1d5db; /* gray-300 */
-  padding-left: 1rem;
-  color: #6b7280; /* gray-500 */
-  font-style: italic;
-  margin: 1rem 0;
+  margin: 1.5rem 0;
+  padding: 1.25rem 1.5rem;
+  border-radius: 20px;
+  background: #f4f6fa;
+  color: #111827;
+  font-family: var(--font-noto-serif), Georgia, serif;
+  font-size: 1.25rem;
+  line-height: 1.5;
 }
-
-.blog-content ul {
-  list-style-type: disc; /* bullets */
+.blog-content table {
+  width: 100%;
+  margin: 1.5rem 0;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  display: block;
+  overflow-x: auto;
 }
-
-.blog-content ol {
-  list-style-type: decimal; /* numbers */
+.blog-content th,
+.blog-content td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
 }
+.blog-content th { background: #f4f6fa; color: #111827; font-weight: 600; }
 
+/* In-article enquiry button (CMS markup: .blog-popup-cta / .popup-btn) */
 .blog-popup-cta {
-  margin: 30px 0;
+  margin: 2rem 0;
 }
-
 .popup-btn {
-  background: #14469d;
-  color: white;
-  padding: 14px 26px;
-  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #0b2a5e;
+  color: #fff;
+  padding: 0.875rem 1.75rem;
+  border-radius: 9999px;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 150ms;
 }
+.popup-btn:hover { background: #14469d; }
 
 /* Testimonial quote fade (home page) */
 @keyframes fadeIn {
