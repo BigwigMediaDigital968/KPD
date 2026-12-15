@@ -1,25 +1,50 @@
 "use client";
 import React from "react";
-import Image, { StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
 import Link from "next/link";
 import { MapPin, ArrowRight } from "lucide-react";
+import { useHoverCarousel, CarouselImages, CarouselDots } from "./HoverCarousel";
 import img1 from "../assets/IMG-20211025-WA0004 (1).jpg";
 import img2 from "../assets/IMG-20211025-WA0005.jpg";
 import img3 from "../assets/IMG-20211025-WA0006 (1).jpg";
-import img4 from "../assets/J-3-10_Elevation_View_2nd_Option (1).jpg";
+import l41 from "../assets/L-4-1_DLF-Phase-2_corner.jpg";
+import l41Front from "../assets/L-4-1_DLF-Phase-2_front.jpg";
 
 interface Project {
-  img: StaticImageData;
+  /** One photo, or several to cycle through on hover. */
+  img: StaticImageData | StaticImageData[];
   title: string;
   area: string;
 }
 
 const projects: Project[] = [
+  { img: [l41, l41Front], title: "L-4/1", area: "DLF Phase II, Gurugram · 357 sq. yd" },
   { img: img1, title: "3, Sanjay Nagar", area: "Gulabi Bagh, Delhi" },
   { img: img2, title: "4, Sanjay Nagar", area: "Gulabi Bagh, Delhi" },
   { img: img3, title: "P-3/15", area: "DLF Phase II, Gurugram" },
-  { img: img4, title: "J-3/10", area: "DLF Phase II, Gurugram" },
 ];
+
+/** Card photo. With several images it cycles while hovered, with dots to jump between them. */
+function CardPhoto({ project }: { project: Project }) {
+  const images = Array.isArray(project.img) ? project.img : [project.img];
+  const { index, pick, hoverProps } = useHoverCarousel(images.length);
+
+  return (
+    <div className="relative h-[420px] md:h-[460px] overflow-hidden rounded-[24px] bg-gray-100" {...hoverProps}>
+      <CarouselImages
+        images={images}
+        index={index}
+        alt={`Builder floor at ${project.title}, ${project.area}, delivered by KPD`}
+        sizes="(min-width: 1024px) 21vw, (min-width: 768px) 42vw, 78vw"
+        className="object-top origin-top"
+      />
+      <span className="absolute top-4 left-4 bg-white/90 text-[var(--primary-color)] text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full">
+        Delivered
+      </span>
+      <CarouselDots count={images.length} index={index} onPick={pick} label={project.title} className="absolute bottom-4 inset-x-0" />
+    </div>
+  );
+}
 
 const FeaturedProjects: React.FC = () => {
   return (
@@ -52,18 +77,7 @@ const FeaturedProjects: React.FC = () => {
               key={project.title}
               className="group snap-start flex-none w-[78%] sm:w-[46%] md:w-auto"
             >
-              <div className="relative h-[340px] overflow-hidden rounded-[24px] bg-gray-100">
-                <Image
-                  src={project.img}
-                  alt={`Builder floor at ${project.title}, ${project.area}, delivered by KPD`}
-                  fill
-                  sizes="(min-width: 1024px) 21vw, (min-width: 768px) 42vw, 78vw"
-                  className="object-cover object-top origin-top-right transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-                <span className="absolute top-4 left-4 bg-white/90 text-[var(--primary-color)] text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full">
-                  Delivered
-                </span>
-              </div>
+              <CardPhoto project={project} />
               <div className="pt-3">
                 <h3 className="text-lg font-semibold text-gray-900">
                   {project.title}

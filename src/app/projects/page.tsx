@@ -15,11 +15,54 @@ import img2 from "../../../assets/IMG-20211025-WA0005.jpg";
 import img3 from "../../../assets/IMG-20211025-WA0006 (1).jpg";
 import img4 from "../../../assets/J-3-10_Elevation_View_2nd_Option (1).jpg";
 import sushant from "../../../assets/sushant lok.jpg";
+import l41 from "../../../assets/L-4-1_DLF-Phase-2_corner.jpg";
+import l41Front from "../../../assets/L-4-1_DLF-Phase-2_front.jpg";
+import { useHoverCarousel, CarouselImages, CarouselDots } from "../../../components/HoverCarousel";
 import ctaImage from "../../../assets/b3deed47-828c-4629-b6d5-acf5e4b88dbd.jpeg";
 
-type Project = { img: StaticImageData; title: string; area: string; city: "Delhi" | "Gurugram" };
+/** `img` may hold several views; the card cycles them on hover and the lightbox shows them with dots. */
+type Project = { img: StaticImageData | StaticImageData[]; title: string; area: string; city: "Delhi" | "Gurugram" };
+
+const views = (p: Project) => (Array.isArray(p.img) ? p.img : [p.img]);
+
+/** One gallery card: opens the lightbox on click, cycles its views on hover. */
+function ProjectCard({ p, onOpen }: { p: Project; onOpen: (e: React.MouseEvent<HTMLButtonElement>) => void }) {
+  const imgs = views(p);
+  const { index, pick, hoverProps } = useHoverCarousel(imgs.length);
+  return (
+    <li>
+      <div className="group relative" {...hoverProps}>
+        <button
+          type="button"
+          onClick={onOpen}
+          aria-label={`View ${p.title}, ${p.area}, full size`}
+          className="relative block w-full aspect-[4/5] overflow-hidden rounded-[18px] bg-gray-100"
+        >
+          {/* Anchored top-right so the KPD logo on each render stays in frame */}
+          <CarouselImages
+            images={imgs}
+            index={index}
+            alt={`${p.title}, ${p.area}`}
+            sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, 46vw"
+            className="object-[100%_0%] origin-top-right"
+            placeholder="blur"
+          />
+          <span className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-white/95 text-[#0b2a5e] flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity" aria-hidden="true">
+            <Expand size={15} />
+          </span>
+        </button>
+        <CarouselDots count={imgs.length} index={index} onPick={pick} label={p.title} className="absolute bottom-4 inset-x-0 pointer-events-none [&>button]:pointer-events-auto" />
+      </div>
+      <h3 className="mt-3 text-base md:text-lg text-gray-900 leading-snug">{p.title}</h3>
+      <p className="mt-0.5 flex items-center gap-1 text-[13px] text-gray-500">
+        <MapPin size={13} aria-hidden="true" /> {p.area}
+      </p>
+    </li>
+  );
+}
 
 const projects: Project[] = [
+  { img: [l41, l41Front], title: "L-4/1", area: "DLF Phase II, Gurugram · 357 sq. yd", city: "Gurugram" },
   { img: sushant, title: "B Block", area: "Sushant Lok, Gurugram", city: "Gurugram" },
   { img: img1, title: "3, Sanjay Nagar", area: "Gulabi Bagh, Delhi", city: "Delhi" },
   { img: img2, title: "4, Sanjay Nagar", area: "Gulabi Bagh, Delhi", city: "Delhi" },
@@ -33,6 +76,7 @@ function Projects() {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [filter, setFilter] = useState<(typeof filters)[number]>("All");
   const [open, setOpen] = useState<number | null>(null);
+  const [view, setView] = useState(0);
   const mainRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const lastTrigger = useRef<HTMLElement | null>(null);
@@ -48,7 +92,10 @@ function Projects() {
     lastTrigger.current?.focus();
   }, []);
   const step = useCallback(
-    (d: number) => setOpen((i) => (i === null ? i : (i + d + shown.length) % shown.length)),
+    (d: number) => {
+      setView(0);
+      setOpen((i) => (i === null ? i : (i + d + shown.length) % shown.length));
+    },
     [shown.length]
   );
 
@@ -71,6 +118,7 @@ function Projects() {
   }, [open, close, step]);
 
   const current = open !== null ? shown[open] : null;
+  const currentViews = current ? views(current) : [];
 
   return (
     <div>
@@ -153,36 +201,17 @@ expert advice."
         <section className="pb-14 md:pb-20" data-no-reveal>
           <div className="w-11/12 max-w-[88rem] mx-auto">
             <h2 className="sr-only">Delivered projects</h2>
-            <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-4 gap-y-8 md:gap-x-5">
+            <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8 md:gap-x-5">
               {shown.map((p, i) => (
-                <li key={p.title}>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      lastTrigger.current = e.currentTarget;
-                      setOpen(i);
-                    }}
-                    aria-label={`View ${p.title}, ${p.area}, full size`}
-                    className="group relative block w-full aspect-[4/5] overflow-hidden rounded-[18px] bg-gray-100"
-                  >
-                    {/* Anchored top-right so the KPD logo on each render stays in frame */}
-                    <Image
-                      src={p.img}
-                      alt={`${p.title}, ${p.area}`}
-                      fill
-                      sizes="(min-width: 1024px) 18vw, (min-width: 768px) 30vw, 46vw"
-                      className="object-cover object-[100%_0%]"
-                      placeholder="blur"
-                    />
-                    <span className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-white/95 text-[#0b2a5e] flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity" aria-hidden="true">
-                      <Expand size={15} />
-                    </span>
-                  </button>
-                  <h3 className="mt-3 text-base md:text-lg text-gray-900 leading-snug">{p.title}</h3>
-                  <p className="mt-0.5 flex items-center gap-1 text-[13px] text-gray-500">
-                    <MapPin size={13} aria-hidden="true" /> {p.area}
-                  </p>
-                </li>
+                <ProjectCard
+                  key={p.title}
+                  p={p}
+                  onOpen={(e) => {
+                    lastTrigger.current = e.currentTarget;
+                    setView(0);
+                    setOpen(i);
+                  }}
+                />
               ))}
             </ul>
           </div>
@@ -229,12 +258,19 @@ expert advice."
 
           <div className="relative flex-1 min-h-0 px-4 md:px-24 pb-6 md:pb-10">
             <Image
-              key={current.title}
-              src={current.img}
-              alt={`${current.title}, ${current.area}`}
+              key={`${current.title}-${view}`}
+              src={currentViews[view] ?? currentViews[0]}
+              alt={`${current.title}, ${current.area}${currentViews.length > 1 ? ` (view ${view + 1} of ${currentViews.length})` : ""}`}
               sizes="100vw"
               className="h-full w-auto max-w-full mx-auto object-contain rounded-[16px] animate-[fadeIn_250ms_ease-out]"
               onClick={(e) => e.stopPropagation()}
+            />
+            <CarouselDots
+              count={currentViews.length}
+              index={view}
+              onPick={setView}
+              label={current.title}
+              className="absolute bottom-9 md:bottom-14 inset-x-0 pointer-events-none [&>button]:pointer-events-auto"
             />
             {shown.length > 1 && (
               <>
