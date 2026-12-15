@@ -7,8 +7,10 @@ import Fuse from "fuse.js";
 import PopupForm from "../../../components/PopUpForm";
 import Image from "next/image";
 import ContactSidebar from "../../../components/ContactSidebar";
-import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import Link from "next/link";
+import ClosingBanner from "../../../components/ClosingBanner";
+import MobileContactBar from "../../../components/MobileContactBar";
+import ctaImage from "../../../assets/b3deed47-828c-4629-b6d5-acf5e4b88dbd.jpeg";
 import {
   Search,
   X,
@@ -16,7 +18,6 @@ import {
   UserRound,
   ArrowRight,
   ArrowLeft,
-  ArrowUpRight,
 } from "lucide-react";
 
 const formatDate = (d: string) =>
@@ -160,17 +161,19 @@ tips, and investment insights from our expert real estate blogs."
       <Nav />
 
       {/* Page header */}
-      <section className="bg-gradient-to-b from-blue-50/70 to-white pt-[128px] md:pt-[150px] pb-10">
+      <section className="pt-[124px] md:pt-[136px] pb-8 md:pb-10">
         <div className="w-11/12 max-w-[88rem] mx-auto">
-          <p className="uppercase tracking-widest text-gray-500 text-sm mb-2">
-            Blog
-          </p>
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+          <nav aria-label="Breadcrumb" className="text-sm text-gray-500">
+            <Link href="/" className="hover:text-[var(--primary-color)]">Home</Link>
+            <span className="mx-2" aria-hidden="true">/</span>
+            <span className="text-gray-900">Blogs</span>
+          </nav>
+          <div className="mt-5 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <div className="max-w-2xl">
-              <h1 className="uppercase text-2xl md:text-4xl font-semibold text-[var(--primary-color)] tracking-widest leading-snug">
+              <h1 className="hero-rise text-[38px] md:text-6xl tracking-[-0.015em] leading-[1.05] text-gray-900">
                 Real Estate Insights &amp; Guides
               </h1>
-              <p className="text-gray-600 leading-relaxed mt-3">
+              <p className="hero-rise text-lg text-gray-600 leading-relaxed mt-4" style={{ "--i": 1 } as React.CSSProperties}>
                 Property market trends, buying tips and investment insights from
                 the Khalsa Property Dealers team.
               </p>
@@ -188,14 +191,14 @@ tips, and investment insights from our expert real estate blogs."
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search by title or author"
                 aria-label="Search blogs by title or author"
-                className="w-full h-12 pl-11 pr-11 rounded-xl bg-white text-gray-900 placeholder-gray-400 shadow-sm ring-1 ring-gray-200 outline-none focus:ring-2 focus:ring-[var(--primary-color)] transition [&::-webkit-search-cancel-button]:hidden"
+                className="w-full h-[52px] pl-11 pr-11 rounded-full bg-[#f4f6fa] text-gray-900 placeholder-gray-500 outline-none focus:ring-2 focus:ring-[var(--primary-color)] transition [&::-webkit-search-cancel-button]:hidden"
               />
               {searchTerm && (
                 <button
                   type="button"
                   onClick={() => setSearchTerm("")}
                   aria-label="Clear search"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-100"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center text-gray-500 hover:bg-white"
                 >
                   <X size={16} />
                 </button>
@@ -215,7 +218,7 @@ tips, and investment insights from our expert real estate blogs."
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="animate-pulse">
-                <div className="aspect-[16/9] rounded-2xl bg-gray-100" />
+                <div className="aspect-[16/9] rounded-[20px] bg-gray-100" />
                 <div className="h-4 w-1/3 bg-gray-100 rounded mt-5" />
                 <div className="h-5 w-full bg-gray-100 rounded mt-3" />
                 <div className="h-5 w-2/3 bg-gray-100 rounded mt-2" />
@@ -223,15 +226,15 @@ tips, and investment insights from our expert real estate blogs."
             ))}
           </div>
         ) : currentBlogs.length === 0 ? (
-          <div className="text-center py-16 rounded-2xl bg-gray-50">
+          <div className="text-center py-16 rounded-[28px] bg-[#f4f6fa]">
             <Search size={28} className="mx-auto text-gray-400" />
-            <p className="mt-3 text-lg font-semibold text-gray-900">No blogs found</p>
+            <p className="mt-3 text-2xl text-gray-900 font-[family-name:var(--font-noto-serif)]">No blogs found</p>
             <p className="mt-1 text-gray-500">Try a different title or author name.</p>
             {searchTerm && (
               <button
                 type="button"
                 onClick={() => setSearchTerm("")}
-                className="mt-5 inline-flex items-center gap-2 bg-[var(--primary-color)] text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-blue-800 transition"
+                className="mt-6 inline-flex items-center gap-2 bg-[#0b2a5e] text-white font-semibold px-6 py-3 rounded-full hover:bg-[var(--primary-color)] transition"
               >
                 Clear search
               </button>
@@ -243,29 +246,29 @@ tips, and investment insights from our expert real estate blogs."
             {featured && (
               <Link
                 href={`/blogs/${featured.slug}`}
-                className="group grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-center rounded-3xl bg-gray-50 p-4 md:p-5 mb-12 transition-shadow hover:shadow-xl"
+                className="group grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-center rounded-[28px] bg-[#f4f6fa] p-4 md:p-5 mb-14 transition-colors hover:bg-[#eef3fb]"
               >
-                <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-gray-100">
+                <div className="relative aspect-[16/9] overflow-hidden rounded-[22px] bg-gray-100">
                   <Image
                     src={featured.coverImage}
                     alt={featured.title}
                     fill
                     priority
                     sizes="(min-width: 1024px) 42vw, 92vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover"
                   />
                 </div>
                 <div className="px-2 pb-4 lg:pb-0 lg:pr-6">
-                  <span className="inline-block bg-[var(--primary-color)] text-white text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full">
-                    Latest
+                  <span className="inline-block bg-[#0b2a5e] text-white text-xs font-semibold px-3 py-1.5 rounded-full">
+                    Latest article
                   </span>
-                  <h2 className="mt-4 text-2xl md:text-3xl font-semibold text-gray-900 leading-snug group-hover:text-[var(--primary-color)] transition-colors">
+                  <h2 className="mt-4 text-[26px] md:text-4xl tracking-[-0.015em] text-gray-900 leading-[1.15] group-hover:text-[var(--primary-color)] transition-colors">
                     {featured.title}
                   </h2>
                   <div className="mt-4">
                     <Meta blog={featured} />
                   </div>
-                  <span className="mt-6 inline-flex items-center gap-2 font-semibold text-[var(--primary-color)]">
+                  <span className="mt-7 inline-flex items-center gap-2 font-semibold text-white bg-[#0b2a5e] rounded-full px-6 py-3 group-hover:bg-[var(--primary-color)] transition-colors">
                     Read article
                     <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
                   </span>
@@ -274,25 +277,22 @@ tips, and investment insights from our expert real estate blogs."
             )}
 
             {/* Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 md:gap-x-8 gap-y-12">
               {gridBlogs.map((blog) => (
                 <Link key={blog._id} href={`/blogs/${blog.slug}`} className="group flex flex-col">
-                  <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-gray-100">
+                  <div className="relative aspect-[16/9] overflow-hidden rounded-[20px] bg-gray-100">
                     <Image
                       src={blog.coverImage}
                       alt={blog.title}
                       fill
                       sizes="(min-width: 1024px) 28vw, (min-width: 640px) 45vw, 92vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="object-cover"
                     />
-                    <span className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 text-[var(--primary-color)] flex items-center justify-center opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
-                      <ArrowUpRight size={18} />
-                    </span>
                   </div>
                   <div className="mt-4">
                     <Meta blog={blog} />
                   </div>
-                  <h2 className="mt-2 text-lg md:text-xl font-semibold text-gray-900 leading-snug line-clamp-2 group-hover:text-[var(--primary-color)] transition-colors">
+                  <h2 className="mt-2 text-xl md:text-[22px] text-gray-900 leading-snug line-clamp-2 group-hover:text-[var(--primary-color)] transition-colors">
                     {blog.title}
                   </h2>
                   <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--primary-color)]">
@@ -313,7 +313,7 @@ tips, and investment insights from our expert real estate blogs."
               onClick={() => goToPage(currentPage - 1)}
               disabled={currentPage === 1}
               aria-label="Previous page"
-              className="w-10 h-10 rounded-full flex items-center justify-center text-gray-700 bg-gray-100 hover:bg-gray-200 disabled:opacity-40 transition-colors"
+              className="w-11 h-11 rounded-full flex items-center justify-center text-gray-700 bg-[#f4f6fa] hover:bg-[#eef3fb] disabled:opacity-40 transition-colors"
             >
               <ArrowLeft size={18} />
             </button>
@@ -323,10 +323,10 @@ tips, and investment insights from our expert real estate blogs."
                 type="button"
                 onClick={() => goToPage(idx + 1)}
                 aria-current={currentPage === idx + 1 ? "page" : undefined}
-                className={`w-10 h-10 rounded-full font-semibold transition-colors ${
+                className={`w-11 h-11 rounded-full font-semibold transition-colors ${
                   currentPage === idx + 1
-                    ? "bg-[var(--primary-color)] text-white"
-                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                    ? "bg-[#0b2a5e] text-white"
+                    : "bg-[#f4f6fa] text-gray-700 hover:bg-[#eef3fb]"
                 }`}
               >
                 {idx + 1}
@@ -337,7 +337,7 @@ tips, and investment insights from our expert real estate blogs."
               onClick={() => goToPage(currentPage + 1)}
               disabled={currentPage === totalPages}
               aria-label="Next page"
-              className="w-10 h-10 rounded-full flex items-center justify-center text-gray-700 bg-gray-100 hover:bg-gray-200 disabled:opacity-40 transition-colors"
+              className="w-11 h-11 rounded-full flex items-center justify-center text-gray-700 bg-[#f4f6fa] hover:bg-[#eef3fb] disabled:opacity-40 transition-colors"
             >
               <ArrowRight size={18} />
             </button>
@@ -345,64 +345,19 @@ tips, and investment insights from our expert real estate blogs."
         )}
       </div>
 
-      {/* Call-to-Action Section */}
-      <section className="py-16 md:py-24">
-        <div className="w-11/12 max-w-[88rem] mx-auto rounded-3xl bg-[var(--primary-color)] text-white px-6 py-12 md:px-14 md:py-16 relative overflow-hidden">
-          <div className="absolute -right-16 -bottom-24 w-72 h-72 rounded-full bg-white/10" aria-hidden="true" />
-          <div className="absolute right-24 -top-16 w-40 h-40 rounded-full bg-white/5" aria-hidden="true" />
-          <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-            <div className="max-w-2xl">
-              <h2 className="text-2xl md:text-4xl font-semibold leading-tight">
-                Ready to Start Your Dream Project?
-              </h2>
-              <p className="mt-4 text-blue-100 text-lg leading-relaxed">
-                Let’s bring your vision to life with our expert team. Get in
-                touch today and take the first step toward your future.
-              </p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-3 flex-none">
-              <button
-                type="button"
-                onClick={() => setIsPopupOpen(true)}
-                className="inline-flex items-center justify-center gap-2 bg-white text-[var(--primary-color)] font-semibold px-6 py-3 rounded-lg hover:bg-blue-50 transition"
-              >
-                Enquire Now
-              </button>
-              <a
-                href="tel:+919212717362"
-                className="inline-flex items-center justify-center gap-2 bg-white/15 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/25 transition"
-              >
-                <FaPhoneAlt size={14} /> Call Now
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <div className="mt-16 md:mt-20">
+        <ClosingBanner
+          title="Ready to Start Your Dream Project?"
+          text="Let’s bring your vision to life with our expert team. Get in touch today and take the first step toward your future."
+          image={ctaImage}
+          imageAlt="Bright hallway in a finished KPD home"
+          onEnquire={() => setIsPopupOpen(true)}
+        />
+      </div>
 
       {isPopupOpen && <PopupForm onClose={() => setIsPopupOpen(false)} />}
 
-      <div className="fixed bottom-0 left-0 w-full flex md:hidden z-[9999]">
-        <div className="w-1/2 bg-[var(--primary-color)] text-white text-center py-3">
-          <a
-            href="tel:+919212717362"
-            className="w-full flex items-center justify-center gap-2"
-          >
-            <FaPhoneAlt size={18} />
-            Call Us
-          </a>
-        </div>
-        <div className="w-1/2 bg-white text-green-500 text-center py-3 border-l border-white">
-          <a
-            href="https://wa.me/+919212717362"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full flex items-center justify-center gap-2"
-          >
-            <FaWhatsapp size={18} />
-            WhatsApp
-          </a>
-        </div>
-      </div>
+      <MobileContactBar />
 
       <div className="hidden md:block">
         <ContactSidebar />

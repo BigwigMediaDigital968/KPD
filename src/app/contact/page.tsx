@@ -1,15 +1,37 @@
-// import PhoneInput, { Value } from "react-phone-number-input";
-import "react-phone-number-input/style.css";
-import { Mail, Phone } from "lucide-react";
-import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
+import Link from "next/link";
+import { Mail, Phone, MapPin, Clock, ArrowUpRight } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 
 import Footer from "../../../components/Footer";
 import Navbar from "../../../components/Nav";
 import ContactSidebar from "../../../components/ContactSidebar";
+import MobileContactBar from "../../../components/MobileContactBar";
+import ContactForm from "../../../components/ContactForm";
+
+const offices = [
+  {
+    label: "Head Office",
+    city: "Delhi",
+    address: "Plot # 2, Sanjay Nagar, Gulabi Bagh, Delhi-110007, India",
+  },
+  {
+    label: "Branch Office",
+    city: "Gurugram",
+    address: "26 JCM DLF Phase-2 Gurugram - 122008, India",
+  },
+  {
+    label: "Branch Office",
+    city: "Goa",
+    address: "Office No FF-15, 5th Floor, Prabhu Chambers, Mapusa Bardez Goa - 403507, India",
+  },
+];
+
+const directions = (address: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 
 export default function ContactPage() {
   return (
-    <div className=" bg-white min-h-screen text-black">
+    <div className="bg-white min-h-screen text-gray-900">
       {/* <!-- Open Graph Meta Tags --> */}
       <meta
         property="og:title"
@@ -26,17 +48,12 @@ support."
         property="og:image"
         content="https://res.cloudinary.com/dyum0r6gf/image/upload/v1770033376/logo_9_pdtnjp.webp"
       />
-      <meta
-        property="og:url"
-        content="https://www.khalsapropertydealers.com/contact"
-      />
+      <meta property="og:url" content="https://www.khalsapropertydealers.com/contact" />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="Khalsa Property Dealers" />
       <meta property="og:locale" content="en_IN" />
 
-      <title>
-        Contact Khalsa Property Dealers | Real Estate Experts in Delhi NCR
-      </title>
+      <title>Contact Khalsa Property Dealers | Real Estate Experts in Delhi NCR</title>
 
       <meta
         name="title"
@@ -46,163 +63,145 @@ support."
         name="description"
         content="Get in touch with Khalsa Property Dealers for expert guidance on buying or selling properties in Delhi. Reach out today for transparent advice and trusted real estate support."
       />
-      <link
-        rel="canonical"
-        href="https://www.khalsapropertydealers.com/contact"
-      />
+      <link rel="canonical" href="https://www.khalsapropertydealers.com/contact" />
       <Navbar />
 
-      <section className="w-11/12 max-w-[88rem] mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 py-8  mt-20 md:mt-32">
-        <div className="pt-4">
-          <h2 className="text-2xl md:text-3xl font-semibold text-[var(--primary-color)] mt-2 text-start mb-2">
-            Head Office
-          </h2>
-          <hr />
-
-          <p className="mb-1 text-lg font-semibold">Delhi, India</p>
-          <p className="mb-4">
-            Plot # 2, Sanjay Nagar, Gulabi Bagh, Delhi-110007, India
-          </p>
-          <h2 className="text-2xl md:text-3xl font-semibold text-[var(--primary-color)] mt-2 text-start mb-2">
-            Branch Offices
-          </h2>
-          <hr />
-
-          <p className="mb-1 text-lg font-semibold">Goa, India</p>
-          <p className="mb-4">
-            Office No FF-15, 5th Floor, Prabhu Chambers, Mapusa Bardez Goa -
-            403507, India
-          </p>
-
-          <p className="mb-1 text-lg font-semibold">Gurugram, India</p>
-          <p className="mb-4">26 JCM DLF Phase-2 Gurugram - 122008, India</p>
-        </div>
-
-        <div className="pt-4">
-          <h2 className="text-2xl md:text-3xl font-semibold text-[var(--primary-color)] mt-2 text-start mb-2">
-            Get in Touch
-          </h2>
-          <hr />
-          <p className="mb-4 text-gray-400 font-sans">
-            Please contact us via phone or email below or visit us at our
-            Office.
-          </p>
-
-          <div className="flex flex-col gap-4">
-            <div className="bg-white rounded-md p-4 flex items-center gap-4 shadow-sm hover:bg-gray-200 transition font-sans">
-              <Phone className="w-6 h-6 text-gray-700" />
-              <span className="text-sm text-gray-700">+91 9212717362</span>
+      <main>
+        {/* ── Page header + ways to reach us ──────────────────────── */}
+        <section className="pt-[124px] md:pt-[136px] pb-10 md:pb-14">
+          <div className="w-11/12 max-w-[88rem] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div className="lg:col-span-6">
+              <nav aria-label="Breadcrumb" className="text-sm text-gray-500">
+                <Link href="/" className="hover:text-[var(--primary-color)]">Home</Link>
+                <span className="mx-2" aria-hidden="true">/</span>
+                <span className="text-gray-900">Contact Us</span>
+              </nav>
+              <h1 className="hero-rise mt-5 text-[38px] md:text-6xl tracking-[-0.015em] leading-[1.05]">
+                Get in Touch
+              </h1>
+              <p className="hero-rise mt-4 text-lg text-gray-600 leading-relaxed" style={{ "--i": 1 } as React.CSSProperties}>
+                Please contact us via phone or email below or visit us at our
+                office.
+              </p>
+              <p
+                className="hero-rise mt-5 inline-flex items-center gap-2 text-sm font-medium text-gray-700 rounded-full bg-[#f4f6fa] px-4 py-2"
+                style={{ "--i": 2 } as React.CSSProperties}
+              >
+                <Clock size={15} className="text-[var(--primary-color)]" aria-hidden="true" />
+                Monday to Saturday, 10:00 am – 7:45 pm
+              </p>
+            <ul className="hero-rise mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3" style={{ "--i": 3 } as React.CSSProperties}>
+              <li>
+                <a
+                  href="tel:+919212717362"
+                  className="group flex h-full flex-col justify-between gap-6 rounded-[20px] bg-[#0b2a5e] p-6 text-white hover:bg-[#14469d] transition"
+                >
+                  <span className="flex items-center justify-between">
+                    <span className="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center">
+                      <Phone size={18} aria-hidden="true" />
+                    </span>
+                    <ArrowUpRight size={18} className="opacity-60 transition group-hover:opacity-100" aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="block text-sm text-blue-100/80">Call us</span>
+                    <span className="block mt-1 text-lg font-semibold">+91 92127 17362</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://wa.me/919212717362"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex h-full flex-col justify-between gap-6 rounded-[20px] bg-[#25D366] p-6 text-white hover:bg-[#1ebe5b] transition"
+                >
+                  <span className="flex items-center justify-between">
+                    <span className="w-11 h-11 rounded-full bg-white/20 flex items-center justify-center">
+                      <FaWhatsapp size={20} aria-hidden="true" />
+                    </span>
+                    <ArrowUpRight size={18} className="opacity-70 transition group-hover:opacity-100" aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="block text-sm text-white/85">WhatsApp</span>
+                    <span className="block mt-1 text-lg font-semibold">+91 92127 17362</span>
+                  </span>
+                </a>
+              </li>
+              <li className="sm:col-span-2">
+                <a
+                  href="mailto:info@khalsaproperty.in"
+                  className="group flex h-full flex-col justify-between gap-6 rounded-[20px] bg-[#f4f6fa] p-6 text-gray-900 hover:bg-[#eef3fb] transition"
+                >
+                  <span className="flex items-center justify-between">
+                    <span className="w-11 h-11 rounded-full bg-white text-[#0b2a5e] flex items-center justify-center">
+                      <Mail size={18} aria-hidden="true" />
+                    </span>
+                    <ArrowUpRight size={18} className="text-[#0b2a5e] opacity-50 transition group-hover:opacity-100" aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="block text-sm text-gray-500">Email</span>
+                    <span className="block mt-1 text-lg font-semibold ">info@khalsaproperty.in</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
             </div>
 
-            {/* WhatsApp Button */}
-            <a
-              href="https://wa.me/+919212717362"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-white rounded-md p-4 flex items-center gap-4 shadow-sm hover:bg-gray-200 transition font-sans"
-            >
-              <FaWhatsapp className="w-6 h-6 text-green-600" />
-              <span className="text-sm text-gray-700">+91 9212717362</span>
-            </a>
-
-            {/* Email Button */}
-            <a
-              href="mailto:info@khalsaproperty.in"
-              className="bg-white rounded-md p-4 flex items-center gap-4 shadow-sm hover:bg-gray-200 transition font-sans"
-            >
-              <Mail className="w-6 h-6 text-gray-700" />
-              <span className="text-sm text-gray-700">
-                info@khalsaproperty.in
-              </span>
-            </a>
+            <div className="lg:col-span-6 rounded-[28px] bg-white ring-1 ring-gray-100 shadow-[0_24px_48px_-24px_rgba(11,42,94,0.18)] p-6 md:p-10">
+              <h2 className="text-[26px] md:text-[34px] tracking-[-0.015em] leading-[1.1]">Send Us a Message</h2>
+              <p className="mt-2 mb-6 text-gray-600">Tell us what you are looking for and we will call you back.</p>
+              <ContactForm />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <div className="w-11/12 max-w-[88rem] mx-auto">
-        <div className="flex flex-col md:flex-row justify-center items-start py-8 gap-10 mb-7  ">
-          {/* Form Section */}
-          {/* <div className="w-full md:w-1/2 max-w-lg bg-gray-100 rounded-lg p-8 shadow-lg text-left  border border-[var(--primary-color)]">
-          <form className="space-y-4">
-            <input
-              type="text"
-              name="fullName"
-              placeholder="Your Full Name"
-              className="bg-white border border-gray-600 placeholder-gray-400 rounded-lg p-3 w-full focus:ring-2 focus:ring-blue-500"
-              required
-            />
-            <input
-              type="email"
-              name="email"
-              placeholder="Your Email"
-              className="bg-white border border-gray-600  placeholder-gray-400 p-3 rounded-lg w-full focus:ring-2 focus:ring-blue-500"
-              required
-            />
+        {/* ── Offices ─────────────────────────────────────────────── */}
+        <section className="pb-10 md:pb-14">
+          <div className="w-11/12 max-w-[88rem] mx-auto">
+            <h2 className="text-[28px] md:text-[42px] tracking-[-0.015em] leading-[1.1]">Our Offices</h2>
+            <ul className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+              {offices.map((o) => (
+                <li key={o.city} className="flex flex-col rounded-[24px] bg-[#f4f6fa] p-6 md:p-7">
+                  <span className="text-sm font-semibold text-[var(--primary-color)]">{o.label}</span>
+                  <h3 className="mt-2 text-2xl text-gray-900">{o.city}</h3>
+                  <p className="mt-3 flex gap-2 text-gray-600 leading-relaxed">
+                    <MapPin size={18} className="flex-none mt-0.5 text-gray-400" aria-hidden="true" />
+                    {o.address}
+                  </p>
+                  <a
+                    href={directions(o.address)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group mt-6 self-start inline-flex items-center gap-1.5 text-sm font-semibold text-[#0b2a5e] rounded-full bg-white px-4 py-2 hover:bg-[#0b2a5e] hover:text-white transition"
+                  >
+                    Get directions
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
-            <PhoneInput
-              placeholder="Enter phone number"
-              defaultCountry="IN"
-              international
-              className="bg-white border border-gray-600 px-4 py-3 text-[16px] rounded-lg w-full text-black placeholder-gray-400"
-              onChange={function (_value?: Value): void {
-                throw new Error("Function not implemented.");
-              }}
-            />
-
-            <textarea
-              rows={4}
-              name="message"
-              placeholder="Your Message"
-              className="bg-white border border-gray-600 placeholder-gray-400 p-3 rounded-lg w-full focus:ring-2 focus:ring-blue-500"
-              required
-            />
-            <button
-              type="submit"
-              className="bg-[var(--primary-color)] hover:opacity-80 text-white py-3 px-6 rounded-lg w-full transition font-semibold"
-            >
-              Submit
-            </button>
-          </form>
-        </div> */}
-
-          {/* Map Section */}
-          <div className="w-full h-[450px] rounded-lg overflow-hidden shadow-lg border border-[var(--primary-color)]">
+        {/* ── Map ─────────────────────────────────────────────────── */}
+        <section className="pb-16 md:pb-20">
+          <div className="w-11/12 max-w-[88rem] mx-auto h-[360px] md:h-[440px] overflow-hidden rounded-[28px] bg-gray-100">
             <iframe
+              title="Map of Khalsa Property Dealers head office, Gulabi Bagh, Delhi"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.456367506469!2d77.18617288098022!3d28.675992012833134!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d0278ebc00fbb%3A0x64f8a1ecc1a04cb6!2sKhalsa%20Property%20Dealer!5e0!3m2!1sen!2sin!4v1748007332649!5m2!1sen!2sin"
               width="100%"
               height="100%"
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="w-full h-full"
+              className="w-full h-full border-0"
             ></iframe>
           </div>
-        </div>
-      </div>
-      <Footer />
-      <div className="fixed bottom-0 left-0 w-full flex md:hidden z-[9999]">
-        <div className="w-1/2 bg-[var(--primary-color)] text-white text-center py-3">
-          <a
-            href="tel:+919212717362"
-            className="w-full flex items-center justify-center gap-2"
-          >
-            <FaPhoneAlt size={18} />
-            Call Us
-          </a>
-        </div>
-        <div className="w-1/2 bg-white text-green-500 text-center py-3 border-l border-white">
-          <a
-            href="https://wa.me/+919212717362"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full flex items-center justify-center gap-2"
-          >
-            <FaWhatsapp size={18} />
-            WhatsApp
-          </a>
-        </div>
-      </div>
+        </section>
+      </main>
 
+      <Footer />
+      <MobileContactBar />
       <div className="hidden md:block">
         <ContactSidebar />
       </div>

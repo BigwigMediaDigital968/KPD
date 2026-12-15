@@ -1,14 +1,17 @@
 "use client";
-import { useRef, useState, useEffect } from "react";
-import { MapPin, Home } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { MapPin, Search, X, ArrowLeft, ArrowRight, Building2 } from "lucide-react";
+import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import banner from "../../../assets/4ee2091d-c684-402b-86ec-0b82632e1d50.jpeg";
+import ctaImage from "../../../assets/akashha.jpeg";
 import Navbar from "../../../components/Nav";
 import Footer from "../../../components/Footer";
-import { motion } from "framer-motion";
 import PopupForm from "../../../components/PopUpForm";
-import Image from "next/image";
 import ContactSidebar from "../../../components/ContactSidebar";
-import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
+import ClosingBanner from "../../../components/ClosingBanner";
+import MobileContactBar from "../../../components/MobileContactBar";
 
 interface Property {
   _id: string;
@@ -21,79 +24,67 @@ interface Property {
   purpose?: string;
 }
 
+const PER_PAGE = 9;
+
+function formatPrice(p?: number | null) {
+  if (!p) return "Price on request";
+  if (p >= 1e7) return `₹ ${(p / 1e7).toLocaleString("en-IN", { maximumFractionDigits: 2 })} Cr`;
+  if (p >= 1e5) return `₹ ${(p / 1e5).toLocaleString("en-IN", { maximumFractionDigits: 1 })} Lakh`;
+  return `₹ ${p.toLocaleString("en-IN")}`;
+}
+
+const waLink = (title: string) =>
+  `https://wa.me/919212717362?text=${encodeURIComponent(`Hi, I'm interested in "${title}". Please share the details.`)}`;
+
 export default function BuyPage() {
   const [properties, setProperties] = useState<Property[]>([]);
   const [loading, setLoading] = useState(true);
-  const buyRef = useRef<HTMLDivElement | null>(null);
+  const [failed, setFailed] = useState(false);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [type, setType] = useState("All");
+  const [query, setQuery] = useState("");
+  const [page, setPage] = useState(1);
+  const listRef = useRef<HTMLDivElement | null>(null);
 
-  // Pagination state
-  const [currentPage, setCurrentPage] = useState(1);
-  const propertiesPerPage = 9;
-
-  // Fetch properties from backend
   useEffect(() => {
     fetch(`${process.env.NEXT_PUBLIC_API_BASE}/property`)
       .then((res) => res.json())
-      .then((data) => {
-        const buyProperties = data.filter(
-          (p: Property) => p.purpose?.toLowerCase() === "buy",
-        );
-        setProperties(buyProperties);
-        setLoading(false);
+      .then((data: Property[]) => {
+        setProperties(Array.isArray(data) ? data.filter((p) => p.purpose?.toLowerCase() === "buy") : []);
       })
       .catch((err) => {
         console.error(err);
-        setLoading(false);
-      });
+        setFailed(true);
+      })
+      .finally(() => setLoading(false));
   }, []);
 
-  // Apply filter (all buy properties)
-  const filtered = properties;
-
-  // Pagination logic
-  const totalPages = Math.ceil(filtered.length / propertiesPerPage);
-  const startIdx = (currentPage - 1) * propertiesPerPage;
-  const paginatedProperties = filtered.slice(
-    startIdx,
-    startIdx + propertiesPerPage,
+  const types = useMemo(
+    () => ["All", ...Array.from(new Set(properties.map((p) => p.type).filter(Boolean) as string[]))],
+    [properties]
   );
 
-  const scrollToNext = () => {
-    if (buyRef.current) {
-      const yOffset = -50;
-      const y =
-        buyRef.current.getBoundingClientRect().top + window.scrollY + yOffset;
-      window.scrollTo({ top: y, behavior: "smooth" });
-    }
-  };
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return properties.filter(
+      (p) =>
+        (type === "All" || p.type === type) &&
+        (!q || p.title.toLowerCase().includes(q) || p.location?.toLowerCase().includes(q))
+    );
+  }, [properties, type, query]);
 
-  // Generate page numbers (with ellipsis)
-  const getPageNumbers = () => {
-    const pages: (number | string)[] = [];
-    const maxVisible = 3; // show 3 around current
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+  const shown = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
 
-    if (totalPages <= 7) {
-      for (let i = 1; i <= totalPages; i++) pages.push(i);
-    } else {
-      pages.push(1);
-      if (currentPage > maxVisible + 1) pages.push("...");
-      const start = Math.max(2, currentPage - 1);
-      const end = Math.min(totalPages - 1, currentPage + 1);
-      for (let i = start; i <= end; i++) pages.push(i);
-      if (currentPage < totalPages - maxVisible) pages.push("...");
-      pages.push(totalPages);
-    }
-    return pages;
+  const goToPage = (n: number) => {
+    setPage(n);
+    listRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
     <div className="w-full min-h-screen flex flex-col">
       {/* <!-- Open Graph Meta Tags --> */}
-      <meta
-        property="og:title"
-        content="Buy Property in Delhi NCR | Verified Listings"
-      />
+      <meta property="og:title" content="Buy Property in Delhi NCR | Verified Listings" />
       <meta
         property="og:description"
         content="Explore verified residential and commercial
@@ -104,235 +95,291 @@ experts."
         property="og:image"
         content="https://res.cloudinary.com/dyum0r6gf/image/upload/v1770033376/logo_9_pdtnjp.webp"
       />
-      <meta
-        property="og:url"
-        content="https://www.khalsapropertydealers.com/buy-properties"
-      />
+      <meta property="og:url" content="https://www.khalsapropertydealers.com/buy-properties" />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="Khalsa Property Dealers" />
       <meta property="og:locale" content="en_IN" />
 
-      <title>
-        Buy Property in Delhi NCR, Gurgaon & Dubai | Verified Listings
-      </title>
+      <title>Buy Property in Delhi NCR, Gurgaon & Dubai | Verified Listings</title>
 
-      <meta
-        name="title"
-        content="Buy Property in Delhi NCR | Verified Listings"
-      />
+      <meta name="title" content="Buy Property in Delhi NCR | Verified Listings" />
       <meta
         name="description"
         content="Explore verified residential and commercial properties for sale in Delhi NCR. Find your dream home or investment property with trusted experts at Khalsa Property Dealers."
       />
-      <link
-        rel="canonical"
-        href="https://www.khalsapropertydealers.com/buy-properties"
-      />
-      <div className="mt-20">
-        <Navbar />
-      </div>
+      <link rel="canonical" href="https://www.khalsapropertydealers.com/buy-properties" />
 
-      {/* Hero Section */}
-      <div className="relative h-[70vh] bg-black text-white flex items-center justify-center px-3">
-        <Image
-          src={banner}
-          alt="Buy Property"
-          className="absolute inset-0 w-full h-full object-cover opacity-70 blur-sm"
-          width={200}
-          height={100}
-        />
-        <motion.div
-          className="relative z-10 text-center"
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
-        >
-          <h1 className="text-4xl md:text-5xl font-bold tracking-widest">
-            Buy Your Dream Property
-          </h1>
-          <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto">
-            Explore premium homes, apartments, and investment opportunities.
-            Find the perfect place to call your own today.
-          </p>
-          <button
-            onClick={scrollToNext}
-            className="mt-10 animate-bounce border rounded-full w-fit px-1 py-2 mx-auto cursor-pointer"
-          >
-            <span className="text-3xl">↓</span>
-          </button>
-        </motion.div>
-      </div>
+      <Navbar />
 
-      {/* Property List */}
-      <div ref={buyRef} className="py-12">
-        {loading ? (
-          <p className="text-center py-20 text-gray-500">
-            Loading properties...
-          </p>
-        ) : paginatedProperties.length === 0 ? (
-          <div className="text-center py-20 text-gray-500 col-span-full tracking-widest">
-            <h2 className="text-2xl font-semibold mb-2">
-              No properties available
-            </h2>
+      <main className="flex-1 bg-white text-gray-900">
+        {/* ── Page header ─────────────────────────────────────────── */}
+        <section className="pt-[112px] pb-4">
+          <div className="w-11/12 max-w-[88rem] mx-auto">
+            <div className="relative overflow-hidden rounded-[28px] md:rounded-[36px] bg-[#0b2a5e] min-h-[340px] md:h-[380px]">
+              <Image
+                src={banner}
+                alt=""
+                fill
+                priority
+                sizes="(min-width: 1408px) 1408px, 92vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#0b2a5e] via-[#0b2a5e]/80 to-[#0b2a5e]/10" />
+              <div className="relative h-full flex flex-col justify-end md:justify-center p-7 md:p-14 max-w-2xl text-white">
+                <nav aria-label="Breadcrumb" className="hero-rise text-sm text-blue-100/80">
+                  <Link href="/" className="hover:text-white">Home</Link>
+                  <span className="mx-2" aria-hidden="true">/</span>
+                  <span className="text-white">Buy Property</span>
+                </nav>
+                <h1
+                  className="hero-rise mt-4 text-[34px] md:text-[52px] tracking-[-0.015em] leading-[1.05]"
+                  style={{ "--i": 1 } as React.CSSProperties}
+                >
+                  Buy Your Dream Property
+                </h1>
+                <p
+                  className="hero-rise mt-4 text-base md:text-lg text-blue-50/85 leading-relaxed"
+                  style={{ "--i": 2 } as React.CSSProperties}
+                >
+                  Explore premium homes, apartments, and investment
+                  opportunities. Find the perfect place to call your own today.
+                </p>
+              </div>
+            </div>
           </div>
-        ) : (
-          <>
-            <motion.div
-              className="w-11/12 max-w-[88rem] mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-6 tracking-widest"
-              initial="hidden"
-              animate="visible"
-              variants={{
-                hidden: {},
-                visible: {
-                  transition: { staggerChildren: 0.2 },
-                },
-              }}
-            >
-              {paginatedProperties.map((p) => (
-                <motion.div
-                  key={p._id}
-                  className="overflow-hidden shadow-md hover:shadow-xl transition bg-white"
-                  variants={{
-                    hidden: { opacity: 0, scale: 0.9, y: 30 },
-                    visible: { opacity: 1, scale: 1, y: 0 },
+        </section>
+
+        {/* ── Listings ────────────────────────────────────────────── */}
+        <section className="py-10 md:py-14">
+          <div ref={listRef} className="w-11/12 max-w-[88rem] mx-auto scroll-mt-32">
+            <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5">
+              <div>
+                <h2 className="text-[28px] md:text-[42px] tracking-[-0.015em] leading-[1.1]">
+                  Properties for Sale
+                </h2>
+                <p className="mt-2 text-gray-600" aria-live="polite">
+                  {loading
+                    ? "Loading listings…"
+                    : `${filtered.length} ${filtered.length === 1 ? "property" : "properties"} available`}
+                </p>
+              </div>
+
+              <label className="relative w-full lg:w-96">
+                <span className="sr-only">Search by name or location</span>
+                <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true" />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setPage(1);
                   }}
-                  transition={{ duration: 0.6 }}
-                >
-                  {/* Image */}
-                  <a href={`/buy/${p.slug}`}>
-                    <div className="relative h-64 w-full">
-                      {p.images?.[0] ? (
-                        <Image
-                          src={p.images[0]}
-                          alt={p.title}
-                          className="object-cover w-full h-full"
-                          width={200}
-                          height={100}
-                        />
-                      ) : (
-                        <div className="h-64 flex items-center justify-center bg-gray-100 text-gray-400">
-                          No Image
-                        </div>
-                      )}
-                    </div>
-                  </a>
-
-                  {/* Info */}
-                  <div className="p-4 bg-[var(--bg-color)]">
-                    <h3 className="font-bold text-[var(--title)] text-lg line-clamp-1">
-                      {p.title}
-                    </h3>
-                    {p.location && (
-                      <p className="flex items-center text-[var(--primary-color)] text-sm mt-1">
-                        <MapPin size={16} className="mr-1" /> {p.location}
-                      </p>
-                    )}
-                    {p.price !== null && (
-                      <p className="mt-1 font-semibold text-gray-800">
-                        ₹ {p.price?.toLocaleString()}
-                      </p>
-                    )}
-                    {p.type && (
-                      <p className="mt-1 text-sm text-gray-600 flex items-center">
-                        <Home size={16} className="mr-1" /> {p.type}
-                      </p>
-                    )}
-
-                    <a
-                      href={`/buy-properties/${p.slug}`}
-                      className="inline-block bg-[var(--primary-color)] text-white font-semibold py-3 px-8 rounded-lg shadow-md hover:scale-105 transition w-full text-center mt-5"
-                    >
-                      View Details
-                    </a>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-
-            {/* Pagination */}
-            {totalPages > 1 && getPageNumbers().length > 0 && (
-              <div className="flex justify-center items-center gap-2 mt-10">
-                <button
-                  disabled={currentPage === 1}
-                  onClick={() => setCurrentPage((p) => p - 1)}
-                  className="px-3 py-2 rounded border bg-white hover:bg-gray-100 disabled:opacity-50"
-                >
-                  Prev
-                </button>
-
-                {getPageNumbers().map((num, idx) =>
-                  num === "..." ? (
-                    <span key={idx} className="px-3 py-2">
-                      ...
-                    </span>
-                  ) : (
-                    <button
-                      key={idx}
-                      onClick={() => setCurrentPage(num as number)}
-                      className={`px-3 py-2 rounded border ${
-                        currentPage === num
-                          ? "bg-[#E50E0B] text-white"
-                          : "bg-white hover:bg-gray-100"
-                      }`}
-                    >
-                      {num}
-                    </button>
-                  ),
+                  placeholder="Search by name or location"
+                  className="w-full rounded-full bg-[#f4f6fa] pl-11 pr-11 py-3.5 outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                />
+                {query && (
+                  <button
+                    type="button"
+                    onClick={() => setQuery("")}
+                    aria-label="Clear search"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center text-gray-500 hover:bg-white"
+                  >
+                    <X size={16} />
+                  </button>
                 )}
+              </label>
+            </div>
 
-                <button
-                  disabled={currentPage === totalPages}
-                  onClick={() => setCurrentPage((p) => p + 1)}
-                  className="px-3 py-2 rounded border bg-white hover:bg-gray-100 disabled:opacity-50"
-                >
-                  Next
-                </button>
+            {types.length > 2 && (
+              <div className="mt-6 flex gap-2 overflow-x-auto scrollbar-hide" role="group" aria-label="Filter by type">
+                {types.map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => {
+                      setType(t);
+                      setPage(1);
+                    }}
+                    aria-pressed={type === t}
+                    className={`flex-none px-5 py-2.5 rounded-full text-sm font-semibold transition ${
+                      type === t ? "bg-[#0b2a5e] text-white" : "bg-[#f4f6fa] text-gray-700 hover:bg-[#eef3fb]"
+                    }`}
+                  >
+                    {t}
+                  </button>
+                ))}
               </div>
             )}
-          </>
-        )}
-      </div>
 
-      <div className="bg-[var(--primary-color)] text-white text-center py-10 px-4 mt-12">
-        <h2 className="text-3xl font-bold mb-4">
-          Ready to Start Your Dream Project?
-        </h2>
-        <p className="max-w-2xl mx-auto mb-6 text-lg">
-          Let’s bring your vision to life with our expert team. Get in touch
-          today and take the first step toward your future.
-        </p>
-        <button
-          onClick={() => setIsPopupOpen(true)}
-          className="bg-white text-[var(--primary-color)] px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition"
-        >
-          Enquire Now
-        </button>
-      </div>
+            {/* Grid */}
+            <div className="mt-8">
+              {loading ? (
+                <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10" aria-hidden="true">
+                  {Array.from({ length: 6 }).map((_, i) => (
+                    <li key={i} className="animate-pulse">
+                      <div className="aspect-[4/3] rounded-[24px] bg-gray-100" />
+                      <div className="mt-4 h-5 w-2/3 rounded bg-gray-100" />
+                      <div className="mt-2 h-4 w-1/3 rounded bg-gray-100" />
+                    </li>
+                  ))}
+                </ul>
+              ) : shown.length === 0 ? (
+                <div className="rounded-[28px] bg-[#f4f6fa] px-6 py-14 md:py-16 text-center">
+                  <Building2 size={32} className="mx-auto text-[var(--primary-color)]" aria-hidden="true" />
+                  <h3 className="mt-4 text-2xl text-gray-900">
+                    {properties.length === 0 ? "New listings are shared on call first" : "No properties match your search"}
+                  </h3>
+                  <p className="mt-2 text-gray-600 max-w-lg mx-auto">
+                    {properties.length === 0
+                      ? failed
+                        ? "We couldn't load listings right now. Tell us your budget and preferred area and we will share suitable options."
+                        : "Tell us your budget and preferred area and we will share suitable options, including ones not listed online."
+                      : "Try another name or location, or clear the filters."}
+                  </p>
+                  <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+                    {properties.length === 0 ? (
+                      <>
+                        <a
+                          href="tel:+919212717362"
+                          className="inline-flex items-center justify-center gap-2 bg-[#0b2a5e] text-white font-semibold px-6 py-3.5 rounded-full hover:bg-[var(--primary-color)] transition"
+                        >
+                          <FaPhoneAlt size={14} /> Call Now
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => setIsPopupOpen(true)}
+                          className="inline-flex items-center justify-center gap-2 font-semibold px-6 py-3.5 rounded-full ring-1 ring-gray-300 bg-white hover:bg-gray-50 transition"
+                        >
+                          Fill the Enquiry Form
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setQuery("");
+                          setType("All");
+                        }}
+                        className="inline-flex items-center justify-center gap-2 font-semibold px-6 py-3.5 rounded-full ring-1 ring-gray-300 bg-white hover:bg-gray-50 transition"
+                      >
+                        Clear filters
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+                  {shown.map((p) => (
+                    <li key={p._id} className="group flex flex-col">
+                      <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-gray-100">
+                        {p.images?.[0] ? (
+                          <Image
+                            src={p.images[0]}
+                            alt={p.title}
+                            fill
+                            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
+                            className="object-cover"
+                          />
+                        ) : (
+                          <div className="absolute inset-0 flex items-center justify-center text-gray-400">
+                            <Building2 size={36} aria-hidden="true" />
+                          </div>
+                        )}
+                        {p.type && (
+                          <span className="absolute top-4 left-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-[#0b2a5e]">
+                            {p.type}
+                          </span>
+                        )}
+                      </div>
+                      <div className="mt-4 flex items-start justify-between gap-4">
+                        <div className="min-w-0">
+                          <h3 className="text-xl text-gray-900 line-clamp-1">{p.title}</h3>
+                          {p.location && (
+                            <p className="mt-1 flex items-center gap-1.5 text-sm text-gray-500">
+                              <MapPin size={14} aria-hidden="true" /> <span className="line-clamp-1">{p.location}</span>
+                            </p>
+                          )}
+                        </div>
+                        <p className="flex-none text-base font-semibold text-[#0b2a5e]">{formatPrice(p.price)}</p>
+                      </div>
+                      <div className="mt-4 flex gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setIsPopupOpen(true)}
+                          className="flex-1 inline-flex items-center justify-center gap-2 bg-[#0b2a5e] text-white text-sm font-semibold px-5 py-3 rounded-full hover:bg-[var(--primary-color)] transition"
+                        >
+                          Enquire
+                        </button>
+                        <a
+                          href={waLink(p.title)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Ask about ${p.title} on WhatsApp`}
+                          className="w-12 inline-flex items-center justify-center rounded-full bg-[#25D366] text-white hover:bg-[#1ebe5b] transition"
+                        >
+                          <FaWhatsapp size={18} />
+                        </a>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            {/* Pagination */}
+            {!loading && totalPages > 1 && (
+              <nav aria-label="Pagination" className="mt-12 flex justify-center items-center gap-2">
+                <button
+                  type="button"
+                  disabled={page === 1}
+                  onClick={() => goToPage(page - 1)}
+                  aria-label="Previous page"
+                  className="w-11 h-11 rounded-full flex items-center justify-center bg-[#f4f6fa] hover:bg-[#eef3fb] disabled:opacity-40"
+                >
+                  <ArrowLeft size={18} />
+                </button>
+                {Array.from({ length: totalPages }, (_, i) => i + 1)
+                  .filter((n) => n === 1 || n === totalPages || Math.abs(n - page) <= 1)
+                  .map((n, idx, arr) => (
+                    <span key={n} className="flex items-center gap-2">
+                      {idx > 0 && n - arr[idx - 1] > 1 && <span className="px-1 text-gray-400">…</span>}
+                      <button
+                        type="button"
+                        onClick={() => goToPage(n)}
+                        aria-current={page === n ? "page" : undefined}
+                        className={`w-11 h-11 rounded-full text-sm font-semibold transition ${
+                          page === n ? "bg-[#0b2a5e] text-white" : "bg-[#f4f6fa] hover:bg-[#eef3fb]"
+                        }`}
+                      >
+                        {n}
+                      </button>
+                    </span>
+                  ))}
+                <button
+                  type="button"
+                  disabled={page === totalPages}
+                  onClick={() => goToPage(page + 1)}
+                  aria-label="Next page"
+                  className="w-11 h-11 rounded-full flex items-center justify-center bg-[#f4f6fa] hover:bg-[#eef3fb] disabled:opacity-40"
+                >
+                  <ArrowRight size={18} />
+                </button>
+              </nav>
+            )}
+          </div>
+        </section>
+
+        <ClosingBanner
+          title="Can't Find What You Need?"
+          text="Share your budget and preferred area. Our team will shortlist suitable options for you, including ones not listed online."
+          image={ctaImage}
+          imageAlt="Akashha residential tower"
+          onEnquire={() => setIsPopupOpen(true)}
+        />
+      </main>
+
       {isPopupOpen && <PopupForm onClose={() => setIsPopupOpen(false)} />}
-
-      <div className="fixed bottom-0 left-0 w-full flex md:hidden z-[9999]">
-        <div className="w-1/2 bg-[var(--primary-color)] text-white text-center py-3">
-          <a
-            href="tel:+919212717362"
-            className="w-full flex items-center justify-center gap-2"
-          >
-            <FaPhoneAlt size={18} />
-            Call Us
-          </a>
-        </div>
-        <div className="w-1/2 bg-white text-green-500 text-center py-3 border-l border-white">
-          <a
-            href="https://wa.me/+919212717362"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full flex items-center justify-center gap-2"
-          >
-            <FaWhatsapp size={18} />
-            WhatsApp
-          </a>
-        </div>
-      </div>
-
+      <MobileContactBar />
       <div className="hidden md:block">
         <ContactSidebar />
       </div>

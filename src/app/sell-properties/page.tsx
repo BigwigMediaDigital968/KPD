@@ -1,48 +1,56 @@
 "use client";
 import { useRef, useState } from "react";
-
-import {
-  Phone,
-  Mail,
-  Home,
-  ClipboardList,
-  DollarSign,
-  CheckCircle,
-  X,
-} from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { Phone, Mail, ArrowDown, Check } from "lucide-react";
+import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 
 import Footer from "../../../components/Footer";
 import Navbar from "../../../components/Nav";
-import banner from "../../../assets/sell.jpg";
-
 import PopupForm from "../../../components/PopUpForm";
-import Image from "next/image";
 import SellForm from "../../../components/SellForm";
 import ContactSidebar from "../../../components/ContactSidebar";
-import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
+import ClosingBanner from "../../../components/ClosingBanner";
+import MobileContactBar from "../../../components/MobileContactBar";
+import { useReveal } from "../../../components/useReveal";
+import banner from "../../../assets/sell.jpg";
+import ctaImage from "../../../assets/J-3-10_Elevation_View_2nd_Option (1).jpg";
+
+const H2 = "text-[28px] md:text-[42px] tracking-[-0.015em] leading-[1.1] text-gray-900";
+
+const steps = [
+  {
+    title: "Share your details",
+    text: "Fill out our form or call us directly to provide basic information about your property.",
+  },
+  {
+    title: "Property evaluation",
+    text: "Our experts will evaluate your property and suggest the best market price.",
+  },
+  {
+    title: "Close the deal",
+    text: "We connect you with genuine buyers and ensure a hassle-free closing process.",
+  },
+];
+
+const reasons = [
+  { title: "Trusted network", text: "Access to genuine buyers and investors." },
+  { title: "Best market price", text: "Get an accurate valuation and maximum returns." },
+  { title: "Hassle-free process", text: "We handle the legal and documentation work." },
+];
 
 function Sell() {
-  const [showForm, setShowForm] = useState(false);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const formRef = useRef<HTMLElement | null>(null);
+  const mainRef = useRef<HTMLElement>(null);
+  useReveal(mainRef);
 
-  const sellRef = useRef<HTMLDivElement | null>(null);
-  const scrollToNext = () => {
-    if (sellRef.current) {
-      const yOffset = -50;
-      const y =
-        sellRef.current.getBoundingClientRect().top + window.scrollY + yOffset;
-
-      window.scrollTo({ top: y, behavior: "smooth" });
-    }
-  };
+  const toForm = () => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   return (
     <div>
       {/* <!-- Open Graph Meta Tags --> */}
-      <meta
-        property="og:title"
-        content="Sell Your Property Quickly at Best Price in Delhi NCR"
-      />
+      <meta property="og:title" content="Sell Your Property Quickly at Best Price in Delhi NCR" />
       <meta
         property="og:description"
         content="Sell your property faster at the right market value
@@ -52,242 +60,183 @@ with expert assistance. We connect you with verified buyers for smooth transacti
         property="og:image"
         content="https://res.cloudinary.com/dyum0r6gf/image/upload/v1770033376/logo_9_pdtnjp.webp"
       />
-      <meta
-        property="og:url"
-        content="https://www.khalsapropertydealers.com/sell-properties"
-      />
+      <meta property="og:url" content="https://www.khalsapropertydealers.com/sell-properties" />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="Khalsa Property Dealers" />
       <meta property="og:locale" content="en_IN" />
 
       <title>Sell Your Property Quickly at Best Price in Delhi NCR</title>
 
-      <meta
-        name="title"
-        content="Sell Your Property Quickly at Best Price in Delhi NCR"
-      />
+      <meta name="title" content="Sell Your Property Quickly at Best Price in Delhi NCR" />
       <meta
         name="description"
         content="Get expert help to sell your property faster and at the right market value. We connect you with verified buyers for a smooth and secure transaction."
       />
-      <link
-        rel="canonical"
-        href="https://www.khalsapropertydealers.com/sell-properties"
-      />
-      <div className="mt-20">
-        <Navbar />
-      </div>
+      <link rel="canonical" href="https://www.khalsapropertydealers.com/sell-properties" />
 
-      {/* Hero Section */}
-      <div className="relative h-[70vh] bg-black flex flex-col justify-center items-center text-center px-6 tracking-widest">
-        {/* Background Image */}
-        <Image
-          src={banner}
-          alt="Banner"
-          className="absolute inset-0 w-full h-full object-cover z-0 "
-        />
+      <Navbar />
 
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-black/50 z-10"></div>
-
-        {/* Content */}
-        <div className="relative text-white z-20">
-          <h1 className="text-3xl md:text-5xl font-bold tracking-widest">
-            Get the Best Value for Your Property
-          </h1>
-          <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto">
-            Partner with us to sell faster, smarter, and at the right price. Our
-            expert team ensures maximum exposure and trusted buyers.
-          </p>
-
-          <button
-            onClick={() => setShowForm(!showForm)}
-            className=" mt-5 inline-block bg-[var(--primary-color)] text-white font-semibold py-3 px-8 rounded-lg shadow-md hover:scale-105 transition"
-          >
-            List Your Property
-          </button>
-          <br />
-          <button
-            onClick={scrollToNext}
-            className="mt-10 animate-bounce border rounded-full w-fit px-1 py-2 mx-auto cursor-pointer"
-          >
-            <span className="text-3xl">↓</span>
-          </button>
-        </div>
-      </div>
-
-      <section
-        ref={sellRef}
-        className="py-12 bg-white w-11/12 max-w-[88rem] text-[var(--primary-color)] mx-auto tracking-widest"
-      >
-        <h2 className="text-2xl md:text-3xl font-semibold text-[var(--primary-color)] mt-2 text-center mb-8 tracking-widest">
-          Our Selling Process
-        </h2>
-        <div className="grid md:grid-cols-3 gap-10 ">
-          <div className="flex flex-col items-center text-center p-6 rounded-2xl shadow-lg hover:shadow-xl transition bg-[var(--bg-color)]">
-            <ClipboardList size={40} className="text-[var(--title)] mb-4" />
-            <h3 className="text-xl font-semibold mb-2 text-black">
-              Step 1: Share Your Details
-            </h3>
-            <p className="text-gray-700">
-              Fill out our form or call us directly to provide basic information
-              about your property.
-            </p>
-          </div>
-          <div className="flex flex-col items-center text-center p-6 rounded-2xl shadow-lg hover:shadow-xl transition bg-[var(--bg-color)]">
-            <Home size={40} className="text-[var(--title)] mb-4" />
-            <h3 className="text-xl font-semibold mb-2 text-black">
-              Step 2: Property Evaluation
-            </h3>
-            <p className="text-gray-700">
-              Our experts will evaluate your property and suggest the best
-              market price.
-            </p>
-          </div>
-          <div className="flex flex-col items-center text-center p-6 rounded-2xl shadow-lg hover:shadow-xl transition bg-[var(--bg-color)]">
-            <DollarSign size={40} className="text-[var(--title)] mb-4" />
-            <h3 className="text-xl font-semibold mb-2 text-black">
-              Step 3: Close the Deal
-            </h3>
-            <p className="text-gray-700">
-              We connect you with genuine buyers and ensure a hassle-free
-              closing process.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Why Choose Us */}
-      <section className="py-12 bg-[var(--bg-color)] text-[var(--primary-color)] tracking-widest">
-        <h2 className="text-2xl md:text-3xl font-semibold text-[var(--primary-color)] mt-2 text-center mb-8 tracking-widest">
-          Why Sell With Us?
-        </h2>
-        <div className="grid md:grid-cols-3 gap-10 w-11/12 max-w-[88rem] mx-auto">
-          {[
-            {
-              title: "Trusted Network",
-              desc: "Access to genuine buyers & investors.",
-            },
-            {
-              title: "Best Market Price",
-              desc: "Get accurate valuation and maximum returns.",
-            },
-            {
-              title: "Hassle-Free Process",
-              desc: "We handle the legal and documentation work.",
-            },
-          ].map((item, i) => (
-            <div
-              key={i}
-              className="flex items-center gap-4 p-6 rounded-xl bg-white shadow"
-            >
-              <CheckCircle className="text-[var(--title)]" size={32} />
-              <div>
-                <h3 className="text-lg font-semibold text-black">
-                  {item.title}
-                </h3>
-                <p className="text-gray-700">{item.desc}</p>
+      <main ref={mainRef} className="bg-white text-gray-900">
+        {/* ── Page header ─────────────────────────────────────────── */}
+        <section className="pt-[124px] md:pt-[136px] pb-10 md:pb-14">
+          <div className="w-11/12 max-w-[88rem] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-6">
+              <nav aria-label="Breadcrumb" className="text-sm text-gray-500">
+                <Link href="/" className="hover:text-[var(--primary-color)]">Home</Link>
+                <span className="mx-2" aria-hidden="true">/</span>
+                <span className="text-gray-900">Sell Property</span>
+              </nav>
+              <h1 className="hero-rise mt-5 text-[36px] md:text-[56px] tracking-[-0.015em] leading-[1.05]">
+                Get the Best Value for Your Property
+              </h1>
+              <p
+                className="hero-rise mt-5 text-lg text-gray-600 leading-relaxed max-w-xl"
+                style={{ "--i": 1 } as React.CSSProperties}
+              >
+                Partner with us to sell faster, smarter, and at the right price.
+                Our expert team ensures maximum exposure and trusted buyers.
+              </p>
+              <div
+                className="hero-rise mt-8 flex flex-col sm:flex-row gap-3"
+                style={{ "--i": 2 } as React.CSSProperties}
+              >
+                <button
+                  type="button"
+                  onClick={toForm}
+                  className="group inline-flex items-center justify-center gap-2 bg-[#0b2a5e] text-white font-semibold px-7 py-3.5 rounded-full hover:bg-[var(--primary-color)] transition"
+                >
+                  List Your Property
+                  <ArrowDown size={16} className="transition-transform group-hover:translate-y-0.5" />
+                </button>
+                <a
+                  href="tel:+919212717362"
+                  className="inline-flex items-center justify-center gap-2 font-semibold px-7 py-3.5 rounded-full ring-1 ring-gray-200 hover:bg-gray-50 transition"
+                >
+                  <FaPhoneAlt size={14} /> +91 92127 17362
+                </a>
               </div>
             </div>
-          ))}
-        </div>
-      </section>
 
-      {/* Sell Form */}
-      <section className="py-16 bg-white w-11/12 max-w-[88rem] mx-auto text-[var(--primary-color)]">
-        <h2 className="text-2xl md:text-3xl font-semibold text-[var(--primary-color)] mt-2 text-center mb-8 tracking-widest ">
-          Get In Touch With Us
-        </h2>
-        <div className="grid md:grid-cols-2 gap-10 items-center tracking-widest">
-          <div className="space-y-6">
-            <p className="text-md text-gray-600">
-              Want to sell your property quickly and easily? Fill out the form
-              or contact us directly.
-            </p>
-            <div className="flex items-center gap-3">
-              <Phone className="text-[var(--title)]" />
-              <span className="text-md">+91 9212717362</span>
+            <div className="lg:col-span-6 relative h-[280px] md:h-[440px] overflow-hidden rounded-[28px] md:rounded-[36px] bg-gray-100">
+              <Image
+                src={banner}
+                alt="A home ready to sell"
+                fill
+                priority
+                sizes="(min-width: 1024px) 46vw, 92vw"
+                className="object-cover"
+              />
             </div>
-            <div className="flex items-center gap-3">
-              <Mail className="text-[var(--title)]" />
-              <span className="text-md">info@khalsaproperty.in</span>
+          </div>
+        </section>
+
+        {/* ── Selling process ─────────────────────────────────────── */}
+        <section className="py-10 md:py-14 bg-[#f4f6fa]">
+          <div className="w-11/12 max-w-[88rem] mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+              <div className="lg:col-span-4">
+                <h2 className={H2}>Our Selling Process</h2>
+                <p className="mt-4 text-gray-600 leading-relaxed">
+                  Three simple steps from your first call to the final handover.
+                </p>
+              </div>
+              <ol className="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+                {steps.map((s, i) => (
+                  <li key={s.title} className="rounded-[20px] bg-white p-6">
+                    <span className="w-10 h-10 rounded-full bg-[#eef3fb] text-[#0b2a5e] font-semibold flex items-center justify-center" aria-hidden="true">
+                      {i + 1}
+                    </span>
+                    <h3 className="mt-4 text-xl text-gray-900">{s.title}</h3>
+                    <p className="mt-2 text-sm text-gray-600 leading-relaxed">{s.text}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        {/* ── Why sell with us ────────────────────────────────────── */}
+        <section className="py-12 md:py-16">
+          <div className="w-11/12 max-w-[88rem] mx-auto">
+            <h2 className={H2}>Why Sell With Us?</h2>
+            <ul className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-6">
+              {reasons.map((r) => (
+                <li key={r.title} className="flex gap-4">
+                  <span className="flex-none mt-1 w-8 h-8 rounded-full bg-[#0b2a5e] text-white flex items-center justify-center" aria-hidden="true">
+                    <Check size={16} />
+                  </span>
+                  <div>
+                    <h3 className="text-xl text-gray-900">{r.title}</h3>
+                    <p className="mt-1.5 text-gray-600 leading-relaxed">{r.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* ── List your property (form) ───────────────────────────── */}
+        <section ref={formRef} className="pb-12 md:pb-16 scroll-mt-28">
+          <div className="w-11/12 max-w-[88rem] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+            <div className="lg:col-span-4">
+              <h2 className={H2}>List Your Property</h2>
+              <p className="mt-4 text-gray-600 leading-relaxed">
+                Want to sell your property quickly and easily? Fill out the form
+                or contact us directly.
+              </p>
+              <ul className="mt-8 space-y-3">
+                <li>
+                  <a href="tel:+919212717362" className="group flex items-center gap-3 font-semibold text-gray-900">
+                    <span className="w-11 h-11 rounded-full bg-[#eef3fb] text-[#0b2a5e] flex items-center justify-center group-hover:bg-[#0b2a5e] group-hover:text-white transition">
+                      <Phone size={18} aria-hidden="true" />
+                    </span>
+                    +91 92127 17362
+                  </a>
+                </li>
+                <li>
+                  <a href="mailto:info@khalsaproperty.in" className="group flex items-center gap-3 font-semibold text-gray-900">
+                    <span className="w-11 h-11 rounded-full bg-[#eef3fb] text-[#0b2a5e] flex items-center justify-center group-hover:bg-[#0b2a5e] group-hover:text-white transition">
+                      <Mail size={18} aria-hidden="true" />
+                    </span>
+                    info@khalsaproperty.in
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://wa.me/919212717362?text=Hi%2C%20I%20want%20to%20sell%20my%20property."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center gap-3 font-semibold text-gray-900"
+                  >
+                    <span className="w-11 h-11 rounded-full bg-[#e9f9ef] text-[#1ebe5b] flex items-center justify-center group-hover:bg-[#25D366] group-hover:text-white transition">
+                      <FaWhatsapp size={18} aria-hidden="true" />
+                    </span>
+                    WhatsApp us
+                  </a>
+                </li>
+              </ul>
             </div>
 
-            {/* Button to toggle form */}
-            <button
-              onClick={() => setShowForm(!showForm)}
-              className="inline-block bg-[var(--primary-color)] text-white font-semibold py-3 px-8 rounded-lg shadow-md hover:scale-105 transition"
-            >
-              List Your Property
-            </button>
+            <div className="lg:col-span-8 rounded-[28px] ring-1 ring-gray-100 bg-white p-6 md:p-10">
+              <SellForm />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {showForm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
-          <div className="relative bg-white w-11/12 md:w-3/4 lg:w-1/2 max-h-[90vh] overflow-y-auto p-8 rounded-2xl shadow-xl">
-            {/* Close button */}
-            <button
-              onClick={() => setShowForm(false)}
-              className="absolute top-4 right-4 text-gray-600 hover:text-black"
-            >
-              <X size={28} />
-            </button>
+        <ClosingBanner
+          title="Ready to Start Your Dream Project?"
+          text="Let’s bring your vision to life with our expert team. Get in touch today and take the first step toward your future."
+          image={ctaImage}
+          imageAlt="J-3/10, DLF Phase II, a builder floor delivered by KPD"
+          onEnquire={() => setIsPopupOpen(true)}
+        />
+      </main>
 
-            <h2 className="text-2xl font-bold mb-6 text-[var(--title)] text-center">
-              List Your Property
-            </h2>
-
-            <SellForm onSuccess={() => setShowForm(false)} />
-          </div>
-        </div>
-      )}
-
-      <div className="bg-[var(--primary-color)] text-white text-center py-10 px-4 mt-12">
-        <h2 className="text-3xl font-bold mb-4">
-          Ready to Start Your Dream Project?
-        </h2>
-        <p className="max-w-2xl mx-auto mb-6 text-lg">
-          Let’s bring your vision to life with our expert team. Get in touch
-          today and take the first step toward your future.
-        </p>
-        <button
-          onClick={() => setIsPopupOpen(true)}
-          className="bg-white text-[var(--primary-color)] px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition"
-        >
-          Enquire Now
-        </button>
-      </div>
       {isPopupOpen && <PopupForm onClose={() => setIsPopupOpen(false)} />}
-
-      <div className="fixed bottom-0 left-0 w-full flex md:hidden z-[9999]">
-        <div className="w-1/2 bg-[var(--primary-color)] text-white text-center py-3">
-          <a
-            href="tel:+919212717362"
-            className="w-full flex items-center justify-center gap-2"
-          >
-            <FaPhoneAlt size={18} />
-            Call Us
-          </a>
-        </div>
-        <div className="w-1/2 bg-white text-green-500 text-center py-3 border-l border-white">
-          <a
-            href="https://wa.me/+919212717362"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full flex items-center justify-center gap-2"
-          >
-            <FaWhatsapp size={18} />
-            WhatsApp
-          </a>
-        </div>
-      </div>
-
+      <MobileContactBar />
       <div className="hidden md:block">
         <ContactSidebar />
       </div>
-
       <Footer />
     </div>
   );

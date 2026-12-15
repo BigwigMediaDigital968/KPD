@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import axios from "axios";
+import Link from "next/link";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 
@@ -106,148 +107,110 @@ export default function SellForm({ onSuccess }: SellFormProps) {
     }
   };
 
+  const field =
+    "w-full rounded-xl bg-[#f4f6fa] px-4 py-3.5 text-gray-900 placeholder:text-gray-500 outline-none focus:ring-2 focus:ring-[var(--primary-color)]";
+
   return (
-    <div className="">
-      <form
-        className="space-y-8 max-h-[70vh] overflow-y-auto p-4 no-scrollbar"
-        onSubmit={handleSubmit}
-      >
-        {/* Seller Info */}
-        <div className="p-6 border  shadow-sm bg-gray-50">
-          <h3 className="text-xl font-semibold mb-4">Seller Information</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <input
-              type="text"
-              name="name"
-              placeholder="Your Name"
-              value={formData.name}
-              onChange={handleChange}
-              required
-              className="p-3 border  w-full "
-            />
-            <input
-              type="email"
-              name="email"
-              placeholder="Your Email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-              className="p-3 border  w-full"
-            />
+    <form className="space-y-8" onSubmit={handleSubmit}>
+      {/* Seller Info */}
+      <fieldset>
+        <legend className="text-lg font-semibold text-gray-900">Your details</legend>
+        <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+          <input
+            type="text"
+            name="name"
+            aria-label="Your name"
+            placeholder="Your name"
+            value={formData.name}
+            onChange={handleChange}
+            required
+            autoComplete="name"
+            className={field}
+          />
+          <input
+            type="email"
+            name="email"
+            aria-label="Your email"
+            placeholder="Your email"
+            value={formData.email}
+            onChange={handleChange}
+            required
+            autoComplete="email"
+            className={field}
+          />
+          <div className="md:col-span-2">
             <PhoneInput
               country={"in"}
               value={formData.phone}
               onChange={(phone) => setFormData({ ...formData, phone })}
-              inputClass="w-full p-3 border  focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
-              buttonClass="border -l h-full" // styles the dropdown button
+              inputProps={{ "aria-label": "Phone number", name: "phone", autoComplete: "tel" }}
+              inputStyle={{ width: "100%", height: "52px", borderRadius: "12px", border: "none", background: "#f4f6fa", fontSize: "16px" }}
+              buttonStyle={{ border: "none", background: "transparent", borderRadius: "12px 0 0 12px" }}
               containerClass="w-full"
-              placeholder="Phone Number"
+              placeholder="Phone number"
               enableAreaCodes={true}
               enableSearch={true}
             />
           </div>
         </div>
+      </fieldset>
 
-        {/* Property Info */}
-        <div className="p-6 border  shadow-sm bg-gray-50">
-          <h3 className="text-xl font-semibold mb-4">Property Details</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <input
-              type="text"
-              name="title"
-              placeholder="Property Title"
-              value={formData.title}
-              onChange={handleChange}
-              required
-              className="p-3 border  w-full col-span-2"
-            />
-            <textarea
-              name="description"
-              placeholder="Property Description"
-              value={formData.description}
-              onChange={handleChange}
-              rows={4}
-              className="p-3 border  w-full col-span-2"
-            ></textarea>
-
-            <input
-              type="text"
-              name="location"
-              placeholder="Location"
-              value={formData.location}
-              onChange={handleChange}
-              className="p-3 border  w-full"
-            />
-            <input
-              type="number"
-              name="price"
-              placeholder="Price"
-              value={formData.price}
-              onChange={handleChange}
-              className="p-3 border  w-full"
-              min={0}
-            />
-            <input
-              type="number"
-              name="bedrooms"
-              placeholder="Bedrooms"
-              value={formData.bedrooms}
-              onChange={handleChange}
-              className="p-3 border  w-full"
-              min={0}
-            />
-            <input
-              type="number"
-              name="bathrooms"
-              placeholder="Bathrooms"
-              value={formData.bathrooms}
-              onChange={handleChange}
-              className="p-3 border  w-full"
-              min={0}
-            />
-            <input
-              type="number"
-              name="areaSqft"
-              placeholder="Area (sq ft)"
-              value={formData.areaSqft}
-              onChange={handleChange}
-              className="p-3 border  w-full"
-              min={0}
-            />
-            <input
-              type="text"
-              name="googleMapUrl"
-              placeholder="Google Map URL"
-              value={formData.googleMapUrl}
-              onChange={handleChange}
-              className="p-3 border  w-full"
-            />
-            <input
-              type="text"
-              name="videoLink"
-              placeholder="Video Link"
-              value={formData.videoLink}
-              onChange={handleChange}
-              className="p-3 border  w-full"
-            />
+      {/* Property Info */}
+      <fieldset>
+        <legend className="text-lg font-semibold text-gray-900">Property details</legend>
+        <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+          <input
+            type="text"
+            name="title"
+            aria-label="Property title"
+            placeholder="Property title, e.g. 3 BHK builder floor"
+            value={formData.title}
+            onChange={handleChange}
+            required
+            className={`${field} md:col-span-2`}
+          />
+          <textarea
+            name="description"
+            aria-label="Property description"
+            placeholder="Describe the property"
+            value={formData.description}
+            onChange={handleChange}
+            rows={4}
+            className={`${field} md:col-span-2 resize-y`}
+          ></textarea>
+          <input type="text" name="location" aria-label="Location" placeholder="Location" value={formData.location} onChange={handleChange} className={field} />
+          <input type="number" name="price" aria-label="Expected price in rupees" placeholder="Expected price (₹)" value={formData.price} onChange={handleChange} className={field} min={0} />
+          <input type="number" name="bedrooms" aria-label="Bedrooms" placeholder="Bedrooms" value={formData.bedrooms} onChange={handleChange} className={field} min={0} />
+          <input type="number" name="bathrooms" aria-label="Bathrooms" placeholder="Bathrooms" value={formData.bathrooms} onChange={handleChange} className={field} min={0} />
+          <input type="number" name="areaSqft" aria-label="Area in square feet" placeholder="Area (sq ft)" value={formData.areaSqft} onChange={handleChange} className={field} min={0} />
+          <input type="text" name="googleMapUrl" aria-label="Google Maps link" placeholder="Google Maps link (optional)" value={formData.googleMapUrl} onChange={handleChange} className={field} />
+          <input type="text" name="videoLink" aria-label="Video link" placeholder="Video link (optional)" value={formData.videoLink} onChange={handleChange} className={`${field} md:col-span-2`} />
+          <label className="md:col-span-2 flex flex-col gap-2 rounded-xl bg-[#f4f6fa] px-4 py-4 text-sm text-gray-600">
+            <span className="font-semibold text-gray-900">Photos</span>
             <input
               type="file"
               multiple
               accept="image/*"
               onChange={handleImageChange}
-              className="p-3  "
+              className="text-sm file:mr-4 file:rounded-full file:border-0 file:bg-[#0b2a5e] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-[var(--primary-color)]"
             />
-          </div>
+          </label>
         </div>
+      </fieldset>
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="inline-block bg-[var(--primary-color)] text-white font-semibold py-3 px-8 rounded-lg shadow-md hover:scale-105 transition"
-        >
-          {loading ? "Submitting..." : "Submit Property"}
-        </button>
-      </form>
-    </div>
+      <button
+        type="submit"
+        disabled={loading}
+        className="w-full sm:w-auto inline-flex items-center justify-center bg-[#0b2a5e] text-white font-semibold py-3.5 px-8 rounded-full hover:bg-[var(--primary-color)] transition disabled:opacity-60"
+      >
+        {loading ? "Submitting…" : "Submit Property"}
+      </button>
+      <p className="text-xs text-gray-500">
+        By submitting, you agree to our{" "}
+        <Link href="/terms" className="underline underline-offset-2 hover:text-[var(--primary-color)]">Terms &amp; Conditions</Link>{" "}
+        and{" "}
+        <Link href="/privacy" className="underline underline-offset-2 hover:text-[var(--primary-color)]">Privacy Policy</Link>.
+      </p>
+    </form>
   );
 }

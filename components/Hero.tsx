@@ -12,7 +12,7 @@ const Hero: React.FC<HeroProps> = ({ onEnquire }) => {
   return (
     <section className="pt-[112px] pb-4 bg-white">
       <div className="w-11/12 max-w-[88rem] mx-auto">
-        <div className="relative overflow-hidden rounded-[28px] md:rounded-[36px] bg-[#0b2a5e] h-[560px] md:h-[520px]">
+        <div className="relative overflow-hidden rounded-[28px] md:rounded-[36px] bg-[#0b2a5e] h-[560px] md:h-[560px]">
           <video
             autoPlay
             loop
