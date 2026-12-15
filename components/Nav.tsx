@@ -142,7 +142,7 @@ const Navbar: React.FC = () => {
         </Link>
 
         {/* Desktop links */}
-        <nav aria-label="Main" className="hidden lg:flex items-center gap-1 text-[15px] font-medium text-gray-700">
+        <nav aria-label="Main" className="hidden lg:flex items-center gap-1 text-[15px] font-semibold text-gray-800">
           {links.map((link) =>
             link.dropdown ? (
               <div key={link.label} className="relative group">
@@ -236,7 +236,7 @@ const Navbar: React.FC = () => {
             aria-label="Mobile"
             className="w-11/12 max-w-[88rem] mx-auto pt-2 pb-5 max-h-[calc(100dvh-110px)] overflow-y-auto"
           >
-            <ul className="space-y-1 text-lg font-medium text-gray-900">
+            <ul className="space-y-1 text-lg font-semibold text-gray-900">
               {links.map((link) =>
                 link.dropdown ? (
                   <li key={link.label}>
