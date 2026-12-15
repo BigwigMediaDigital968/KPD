@@ -58,7 +58,7 @@ export default function NotFound() {
         </div>
 
         {/* ── Content ── */}
-        <div className="relative z-10 w-11/12 md:w-5/6 grid lg:grid-cols-2 gap-14 items-center">
+        <div className="relative z-10 w-11/12 max-w-[88rem] grid lg:grid-cols-2 gap-14 items-center">
           {/* LEFT */}
           <div>
             {/* Heading Tag */}

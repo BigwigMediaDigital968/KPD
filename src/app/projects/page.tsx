@@ -89,7 +89,7 @@ expert advice."
       </section>
 
       {/* Projects Grid */}
-      <section className="w-11/12 md:w-5/6 mx-auto">
+      <section className="w-11/12 max-w-[88rem] mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {projects.map((project, idx) => (
             <div

@@ -1,98 +1,129 @@
 "use client";
-import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Plus, ChevronDown } from "lucide-react";
+import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
+import { faqs } from "./faqData";
 
 export default function FAQSection() {
-  const faqs = [
-    {
-      q: "Who is the best property dealer in Delhi for buying a home?",
-      a: "Khalsa Property Dealers is widely recognized as one of the best property dealers in Delhi for buying residential properties. We provide verified listings, transparent pricing, and expert guidance.",
-    },
-    {
-      q: "How can property dealers in Delhi help me find the right residential property?",
-      a: "Professional property dealers in Delhi understand the local market, verify properties, negotiate prices, and guide you through the entire buying process to ensure a safe and smooth experience.",
-    },
-    {
-      q: "Why should I choose Khalsa Property Dealers over other real estate dealers in Delhi?",
-      a: "We are known for honest advice, genuine properties, and customer-focused service. As trusted real estate dealers in Delhi, we show only verified residential options without pushing unnecessary choices.",
-    },
-    {
-      q: "What services does your real estate consultant in Delhi provide?",
-      a: "As an experienced real estate consultant in Delhi, we help buyers with property search, market insights, area comparison, legal guidance, and support until the deal is finalized.",
-    },
-    {
-      q: "How do I know if the property I’m buying is legally safe?",
-      a: "Our team ensures that every listing is verified. We check documentation, ownership details, and approvals before presenting any property.",
-    },
-    {
-      q: "How much does it cost to hire a property dealer in Delhi?",
-      a: "Charges may vary from property to property, but our fees are transparent and discussed clearly during consultation.",
-    },
-    {
-      q: "Can you help me compare different areas in Delhi based on my budget?",
-      a: "Yes. We help you compare locations, pricing trends, connectivity, and future value to choose the best area for your home.",
-    },
-    {
-      q: "How quickly can you help me find a suitable home in Delhi?",
-      a: "Most buyers find a property within a few days to a few weeks depending on requirements.",
-    },
-    {
-      q: "Do you assist with negotiation and paperwork?",
-      a: "Absolutely. We assist with negotiation, verification, documentation, and smooth finalization of the property deal.",
-    },
-    {
-      q: "How do I get started with Khalsa Property Dealers?",
-      a: "Simply contact our team with your requirements. We'll schedule a consultation and show you verified residential listings.",
-    },
-  ];
-
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  const toggleFAQ = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
+  // Open the first answer on larger screens; on phones keep all closed so the
+  // section fits in one screen.
+  useEffect(() => {
+    if (window.matchMedia("(min-width: 768px)").matches) setOpenIndex(0);
+  }, []);
+  const [showAll, setShowAll] = useState(false);
+  const INITIAL = 4;
+  const visible = showAll ? faqs : faqs.slice(0, INITIAL);
 
   return (
-    <section className="py-12 bg-white">
-      <div className="w-11/12 md:w-5/6 mx-auto">
-        <h2 className="uppercase tracking-widest text-gray-500 text-sm mb-2">
-          FREQUENTLY ASKED QUESTIONS
-        </h2>
-        <h2 className="uppercase text-2xl md:text-3xl font-semibold text-[var(--primary-color)] mb-6 tracking-widest">
-          Everything You Need to Know
-        </h2>
+    <section className="py-10 md:py-14 bg-white">
+      <div className="w-11/12 max-w-[88rem] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14">
+        {/* Left — heading + contact card */}
+        <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-32">
+            <h2 className="text-3xl md:text-[42px] font-semibold tracking-tight leading-[1.1] text-gray-900">
+              Frequently Asked Questions
+            </h2>
+            <p className="text-gray-600 leading-relaxed mt-3 md:mt-5 max-w-md">
+              Straight answers to what buyers, sellers and plot owners ask us
+              most. Can&apos;t find yours? Talk to our team directly.
+            </p>
 
-        <div className="space-y-4">
-          {faqs.map((item, index) => (
-            <div
-              key={index}
-              className="border border-gray-200 rounded-xl shadow-sm overflow-hidden"
-            >
-              {/* Question */}
-              <button
-                onClick={() => toggleFAQ(index)}
-                className="w-full flex justify-between items-center p-5 text-left"
-              >
-                <span className="text-lg font-semibold text-gray-800">
-                  {item.q}
-                </span>
-                <ChevronDown
-                  className={`w-6 h-6 text-gray-600 transition-transform duration-300 ${
-                    openIndex === index ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
-
-              {/* Answer with smooth transition */}
-              <div
-                className={`transition-all duration-300 overflow-hidden ${
-                  openIndex === index ? "max-h-40 p-5 pt-0" : "max-h-0"
-                }`}
-              >
-                <p className="text-gray-600">{item.a}</p>
+            <div className="hidden md:block mt-8 rounded-[24px] bg-[#0b2a5e] text-white p-7 relative overflow-hidden">
+              <div className="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white/10" aria-hidden="true" />
+              <p className="text-lg font-semibold relative">Still have a question?</p>
+              <p className="text-white/80 mt-1 text-sm relative">
+                Monday to Saturday, 10:00 am to 7:45 pm
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3 relative">
+                <a
+                  href="tel:+919212717362"
+                  className="inline-flex items-center gap-2 bg-white text-[#0b2a5e] font-semibold px-5 py-2.5 rounded-full hover:bg-blue-50 transition"
+                >
+                  <FaPhoneAlt size={14} /> Call Now
+                </a>
+                <a
+                  href="https://wa.me/919212717362"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-white/15 text-white font-semibold px-5 py-2.5 rounded-full hover:bg-white/25 transition"
+                >
+                  <FaWhatsapp size={16} /> WhatsApp Us
+                </a>
               </div>
             </div>
-          ))}
+          </div>
+        </div>
+
+        {/* Right — accordion */}
+        <div className="lg:col-span-7 space-y-2.5">
+          {visible.map((item, index) => {
+            const open = openIndex === index;
+            return (
+              <div
+                key={item.q}
+                className={`${!showAll && index >= 3 ? "hidden md:block " : ""}rounded-2xl transition-colors duration-300 ${
+                  open ? "bg-[#f4f6fa]" : "bg-white ring-1 ring-gray-100 hover:bg-gray-50"
+                }`}
+              >
+                <h3>
+                  <button
+                    type="button"
+                    onClick={() => setOpenIndex(open ? null : index)}
+                    aria-expanded={open}
+                    aria-controls={`faq-panel-${index}`}
+                    id={`faq-button-${index}`}
+                    className="w-full flex justify-between items-center gap-4 px-5 py-3.5 md:px-6 text-left"
+                  >
+                    <span
+                      className={`text-base md:text-lg font-semibold transition-colors ${
+                        open ? "text-gray-900" : "text-gray-800"
+                      }`}
+                    >
+                      {item.q}
+                    </span>
+                    <span
+                      className={`flex-none w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
+                        open
+                          ? "bg-[#0b2a5e] text-white rotate-45"
+                          : "bg-[#f4f6fa] text-[#0b2a5e]"
+                      }`}
+                    >
+                      <Plus size={18} />
+                    </span>
+                  </button>
+                </h3>
+
+                <div
+                  id={`faq-panel-${index}`}
+                  role="region"
+                  aria-labelledby={`faq-button-${index}`}
+                  className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+                    open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="text-gray-600 leading-relaxed px-5 md:px-6 pb-5 pr-14">
+                      {item.a}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+
+          {faqs.length > INITIAL && (
+            <button
+              type="button"
+              onClick={() => setShowAll((v) => !v)}
+              aria-expanded={showAll}
+              className="w-full flex items-center justify-center gap-2 rounded-full ring-1 ring-gray-200 py-3.5 font-semibold text-gray-900 hover:bg-gray-50 transition-colors"
+            >
+              {showAll ? "Show fewer questions" : `Show all ${faqs.length} questions`}
+              <ChevronDown size={18} className={`transition-transform ${showAll ? "rotate-180" : ""}`} />
+            </button>
+          )}
         </div>
       </div>
     </section>

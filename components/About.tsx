@@ -76,7 +76,7 @@ const About: React.FC = () => {
 
   return (
     <section className="relative py-16 bg-gradient-to-r from-gray-50 via-white to-gray-100">
-      <div className="w-11/12 md:w-5/6 mx-auto grid md:grid-cols-2 gap-12 items-center">
+      <div className="w-11/12 max-w-[88rem] mx-auto grid md:grid-cols-2 gap-12 items-center">
         {/* Left Content */}
         <div>
           <h2 className="uppercase tracking-widest text-gray-500 text-sm mb-2">

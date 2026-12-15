@@ -178,7 +178,7 @@ experts."
         ) : (
           <>
             <motion.div
-              className="w-11/12 md:w-5/6 mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-6 tracking-widest"
+              className="w-11/12 max-w-[88rem] mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-6 tracking-widest"
               initial="hidden"
               animate="visible"
               variants={{

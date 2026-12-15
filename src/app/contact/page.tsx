@@ -52,7 +52,7 @@ support."
       />
       <Navbar />
 
-      <section className="w-11/12 md:w-5/6 mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 py-8  mt-20 md:mt-32">
+      <section className="w-11/12 max-w-[88rem] mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 py-8  mt-20 md:mt-32">
         <div className="pt-4">
           <h2 className="text-2xl md:text-3xl font-semibold text-[var(--primary-color)] mt-2 text-start mb-2">
             Head Office
@@ -119,7 +119,7 @@ support."
         </div>
       </section>
 
-      <div className="w-11/12 md:w-5/6 mx-auto">
+      <div className="w-11/12 max-w-[88rem] mx-auto">
         <div className="flex flex-col md:flex-row justify-center items-start py-8 gap-10 mb-7  ">
           {/* Form Section */}
           {/* <div className="w-full md:w-1/2 max-w-lg bg-gray-100 rounded-lg p-8 shadow-lg text-left  border border-[var(--primary-color)]">

@@ -50,7 +50,7 @@ offering transparent property solutions, expert guidance, and reliable market in
       <Navbar />
       <div className="pt-[80px] md:pt-[128px]  text-[#04365b] bg-white">
         {/* About Section */}
-        <section className=" w-11/12 md:w-5/6 mx-auto flex flex-col md:flex-row items-center gap-8 py-12">
+        <section className=" w-11/12 max-w-[88rem] mx-auto flex flex-col md:flex-row items-center gap-8 py-12">
           {/* Left Text */}
           <div className="md:w-1/2 space-y-4 ">
             <h2 className="text-2xl md:text-3xl font-semibold text-[var(--primary-color)] mt-2 text-start mb-8 tracking-widest">
@@ -80,7 +80,7 @@ offering transparent property solutions, expert guidance, and reliable market in
         </section>
 
         {/* Our Founder */}
-        <section className="py-12 w-11/12 md:w-5/6 mx-auto">
+        <section className="py-12 w-11/12 max-w-[88rem] mx-auto">
           <h3 className="text-2xl md:text-3xl font-semibold text-[var(--primary-color)] mt-2 text-start mb-8 tracking-widest">
             Our Founder
           </h3>

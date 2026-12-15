@@ -118,7 +118,7 @@ with expert assistance. We connect you with verified buyers for smooth transacti
 
       <section
         ref={sellRef}
-        className="py-12 bg-white w-11/12 md:w-5/6 text-[var(--primary-color)] mx-auto tracking-widest"
+        className="py-12 bg-white w-11/12 max-w-[88rem] text-[var(--primary-color)] mx-auto tracking-widest"
       >
         <h2 className="text-2xl md:text-3xl font-semibold text-[var(--primary-color)] mt-2 text-center mb-8 tracking-widest">
           Our Selling Process
@@ -162,7 +162,7 @@ with expert assistance. We connect you with verified buyers for smooth transacti
         <h2 className="text-2xl md:text-3xl font-semibold text-[var(--primary-color)] mt-2 text-center mb-8 tracking-widest">
           Why Sell With Us?
         </h2>
-        <div className="grid md:grid-cols-3 gap-10 w-11/12 md:w-5/6 mx-auto">
+        <div className="grid md:grid-cols-3 gap-10 w-11/12 max-w-[88rem] mx-auto">
           {[
             {
               title: "Trusted Network",
@@ -194,7 +194,7 @@ with expert assistance. We connect you with verified buyers for smooth transacti
       </section>
 
       {/* Sell Form */}
-      <section className="py-16 bg-white w-11/12 md:w-5/6 mx-auto text-[var(--primary-color)]">
+      <section className="py-16 bg-white w-11/12 max-w-[88rem] mx-auto text-[var(--primary-color)]">
         <h2 className="text-2xl md:text-3xl font-semibold text-[var(--primary-color)] mt-2 text-center mb-8 tracking-widest ">
           Get In Touch With Us
         </h2>

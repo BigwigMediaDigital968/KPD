@@ -1,14 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import {
-  MapPin,
-  Mail,
-  Phone,
-  Facebook,
-  Instagram,
-  Youtube,
-  Linkedin,
-} from "lucide-react";
+import { MapPin, Mail, Phone, Facebook, Instagram } from "lucide-react";
 import logo from "../assets/logo.png";
 import Image from "next/image";
 import Link from "next/link";
@@ -45,158 +37,156 @@ const Footer: React.FC = () => {
     }
   };
 
-  return (
-    <footer className="bg-[#0f0f0f] text-white px-6 py-10 md:px-16 lg:px-24">
-      <div className="flex flex-col lg:flex-row lg:justify-between gap-10">
-        {/* Left Column */}
-        <div className="flex-1">
-          <Image
-            src={logo}
-            alt="KHALSA PROPERTY DEALERS Properties"
-            draggable="false"
-            width={100}
-            height={50}
-          />
-          <p className="text-sm leading-relaxed text-gray-300 text-justify mt-3">
-            Khalsa Property Dealers, operating in Gulabi Bagh, Sanjay Nagar
-            since 2008, is a trusted real estate firm with 24+ years of
-            experience With 65+ projects and 2,000+ clients, we now also serve
-            Goa and Gurugram, delivering dream homes and high-value investment
-            opportunities on time.
-          </p>
-        </div>
+  const linkCls =
+    "inline-flex items-center gap-1 text-blue-100/80 hover:text-white transition-colors";
 
-        {/* Center Columns */}
-        <div className="flex flex-row gap-10 flex-wrap flex-1">
+  return (
+    <footer className="relative overflow-hidden bg-[#0b2a5e] text-white">
+      {/* Brand accent line */}
+      <div className="h-1 w-full bg-gradient-to-r from-[var(--primary-color)] via-[#3d74d6] to-[var(--secondary-color)]" />
+
+      <div className="w-11/12 max-w-[88rem] mx-auto pt-10 md:pt-14 pb-20 md:pb-8">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-8 lg:gap-8">
+          {/* Brand */}
+          <div className="col-span-2 lg:col-span-4">
+            <div className="inline-flex rounded-xl bg-white px-4 py-2">
+              <Image
+                src={logo}
+                alt="Khalsa Property Dealers"
+                draggable="false"
+                width={90}
+                height={45}
+                className="h-11 w-auto object-contain"
+              />
+            </div>
+            <p className="text-sm leading-relaxed text-blue-100/80 mt-5 max-w-sm">
+              Khalsa Property Dealers, operating in Gulabi Bagh, Sanjay Nagar
+              since 2008, is a trusted real estate firm with 24+ years of
+              experience. With 65+ projects and 2,000+ clients, we now also
+              serve Goa and Gurugram, delivering dream homes and high-value
+              investment opportunities on time.
+            </p>
+            <div className="flex gap-3 mt-6">
+              <Link
+                href="https://www.facebook.com/khalsaproperties"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-[#0b2a5e] transition-colors"
+              >
+                <Facebook className="w-5 h-5" />
+              </Link>
+              <Link
+                href="https://www.instagram.com/khalsapropertydealers/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-[#0b2a5e] transition-colors"
+              >
+                <Instagram className="w-5 h-5" />
+              </Link>
+            </div>
+          </div>
+
           {/* Quick Links */}
-          <div className="min-w-[150px]">
-            <h3 className="font-semibold text-lg mb-3">Quick Links</h3>
-            <ul className="text-gray-300 space-y-1">
-              <li>
-                <Link href="/about">› About Us</Link>
-              </li>
-              <li>
-                <Link href="/projects">› Projects</Link>
-              </li>
-              <li>
-                <Link href="/blogs">› Blog</Link>
-              </li>
-              <li>
-                <Link href="/contact">› Contact</Link>
-              </li>
+          <div className="lg:col-span-2">
+            <h3 className="font-semibold text-base mb-4">Quick Links</h3>
+            <ul className="space-y-2.5 text-sm">
+              <li><Link className={linkCls} href="/about">About Us</Link></li>
+              <li><Link className={linkCls} href="/buy-properties">Buy Property</Link></li>
+              <li><Link className={linkCls} href="/sell-properties">Sell Property</Link></li>
+              <li><Link className={linkCls} href="/projects">Projects</Link></li>
+              <li><Link className={linkCls} href="/blogs">Blog</Link></li>
+              <li><Link className={linkCls} href="/contact">Contact</Link></li>
             </ul>
           </div>
 
           {/* Property Type */}
-          <div className="min-w-[150px]">
-            <h3 className="font-semibold text-lg mb-3">Property Type</h3>
-            <ul className="text-gray-300 space-y-1">
-              <li>› Commercial</li>
-              <li>› Residential</li>
-              <li>› Builder Floor</li>
-              <li>› Plots</li>
+          <div className="lg:col-span-2">
+            <h3 className="font-semibold text-base mb-4">Property Type</h3>
+            <ul className="space-y-2.5 text-sm text-blue-100/80">
+              <li>Commercial</li>
+              <li>Residential</li>
+              <li>Builder Floor</li>
+              <li>Plots</li>
             </ul>
           </div>
-        </div>
 
-        {/* Right Column */}
-        <div className="flex-1">
-          <h3 className="font-semibold text-lg mb-3">Contact Info</h3>
-          <div className="text-sm space-y-3 text-gray-300">
-            <p className="flex items-start">
-              <MapPin className="w-5 h-5 mt-1 mr-2" />
-              Plot 2, Sanjay Nagar, Gulabi Bagh, Delhi - 110007
-            </p>
-            <p className="flex items-center">
-              <Mail className="w-5 h-5 mr-2" />
-              <a href="mailto:info@khalsaproperty.in">info@khalsaproperty.in</a>
-            </p>
-            <p className="flex items-center">
-              <Phone className="w-5 h-5 mr-2" /> +91 9212717362
-            </p>
-          </div>
-
-          {/* Social Icons */}
-          <div className="flex space-x-4 mt-4">
-            <Link
-              href="https://www.facebook.com/khalsaproperties"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Facebook className="w-6 h-6 text-white hover:text-[#4267B2]" />
-            </Link>
-            <Link
-              href="https://www.instagram.com/khalsapropertydealers/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Instagram className="w-6 h-6 text-white hover:text-[#C13584]" />
-            </Link>
-          </div>
-
-          {/* Subscription */}
-          <div className="mt-6">
-            <p className="font-semibold mb-2">Unlock the vault of deals</p>
-            <div className="flex flex-col sm:flex-row">
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter Your Email Address"
-                className="px-3 py-2 bg-transparent text-white text-sm flex-grow mb-2 sm:mb-0 sm:mr-2 border border-gray-500 rounded-md placeholder-gray-400 focus:outline-none focus:border-[var(--primary-color)]"
-              />
-              <button
-                onClick={handleSubscribe}
-                disabled={loading}
-                className="bg-[var(--primary-color)] text-white font-semibold px-4 py-2 rounded-md disabled:opacity-50 hover:bg-blue-800 transition-all"
-              >
-                {loading ? "Subscribing..." : "Subscribe"}
-              </button>
+          {/* Contact + newsletter */}
+          <div className="col-span-2 lg:col-span-4">
+            <h3 className="font-semibold text-base mb-4">Contact Info</h3>
+            <div className="text-sm space-y-3 text-blue-100/80">
+              <p className="flex items-start gap-3">
+                <MapPin className="w-5 h-5 flex-none text-white" />
+                Plot 2, Sanjay Nagar, Gulabi Bagh, Delhi - 110007
+              </p>
+              <p className="flex items-center gap-3">
+                <Mail className="w-5 h-5 flex-none text-white" />
+                <a href="mailto:info@khalsaproperty.in" className="hover:text-white">
+                  info@khalsaproperty.in
+                </a>
+              </p>
+              <p className="flex items-center gap-3">
+                <Phone className="w-5 h-5 flex-none text-white" />
+                <a href="tel:+919212717362" className="hover:text-white">
+                  +91 9212717362
+                </a>
+              </p>
             </div>
-            {message && <p className="mt-2 text-sm">{message}</p>}
+
+            <div className="mt-7 rounded-2xl bg-white/[0.07] p-5">
+              <p className="font-semibold mb-3">Unlock the vault of deals</p>
+              <div className="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email address"
+                  aria-label="Email address"
+                  className="px-4 py-2.5 bg-white/10 text-white text-sm flex-grow rounded-lg placeholder-blue-100/50 outline-none ring-1 ring-white/15 focus:ring-white/60 transition"
+                />
+                <button
+                  onClick={handleSubscribe}
+                  disabled={loading}
+                  className="bg-white text-[#0b2a5e] font-semibold px-5 py-2.5 rounded-lg disabled:opacity-60 hover:bg-blue-50 transition-colors"
+                >
+                  {loading ? "Subscribing..." : "Subscribe"}
+                </button>
+              </div>
+              {message && <p className="mt-2 text-sm text-blue-50">{message}</p>}
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-gray-700 mt-10 mb-10 md:mb-0 pt-4 flex flex-col sm:flex-row justify-between items-center text-gray-400 text-sm">
-        {/* Left: Copyright */}
-        <p className="text-center sm:text-left">
-          © {new Date().getFullYear()}{" "}
-          <span className="text-white font-medium">
-            Khalsa Property Dealers
-          </span>
-          . All rights reserved.
-        </p>
+        {/* Bottom Bar */}
+        <div className="border-t border-white/15 mt-10 md:mt-12 pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-blue-100/70 text-sm">
+          <p className="text-center md:text-left">
+            © {new Date().getFullYear()}{" "}
+            <span className="text-white font-medium">Khalsa Property Dealers</span>
+            . All rights reserved.
+          </p>
 
-        {/* Center: Terms and Privacy */}
-        <div className="flex items-center gap-4 mt-2 sm:mt-0">
-          <Link
-            href="/terms"
-            className="hover:text-[var(--primary-color)] transition-colors"
-          >
-            Terms & Conditions
-          </Link>
-          <span>|</span>
-          <Link
-            href="/privacy"
-            className="hover:text-[var(--primary-color)] transition-colors"
-          >
-            Privacy Policy
-          </Link>
-        </div>
+          <div className="flex items-center gap-4">
+            <Link href="/terms" className="hover:text-white transition-colors">
+              Terms & Conditions
+            </Link>
+            <span className="text-white/30">|</span>
+            <Link href="/privacy" className="hover:text-white transition-colors">
+              Privacy Policy
+            </Link>
+          </div>
 
-        {/* Right: Bigwig Media */}
-        <div className="mt-2 sm:mt-0 text-center sm:text-right">
-          Made & Marketed by{" "}
-          <Link
-            href="https://www.bigwigmediadigital.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[var(--primary-color)] hover:underline transition-colors"
-          >
-            Bigwig Media Digital
-          </Link>
+          <div className="text-center md:text-right">
+            Made & Marketed by{" "}
+            <Link
+              href="https://www.bigwigmediadigital.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white font-medium hover:underline"
+            >
+              Bigwig Media Digital
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
