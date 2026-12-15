@@ -188,6 +188,21 @@ const Footer: React.FC = () => {
             </Link>
           </div>
         </div>
+        <p className="mt-4 text-center md:text-left text-[11px] text-blue-100/40">
+          Dehradun photos:{" "}
+          <a href="https://commons.wikimedia.org/wiki/File:Dehradun_Hill_View.jpg" target="_blank" rel="noopener noreferrer" className="hover:text-blue-100/80">
+            Dehradun Hill View
+          </a>{" "}
+          and{" "}
+          <a href="https://commons.wikimedia.org/wiki/File:Dehradun_Cloud_View.jpg" target="_blank" rel="noopener noreferrer" className="hover:text-blue-100/80">
+            Dehradun Cloud View
+          </a>{" "}
+          by HarshKushwaha7,{" "}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" className="hover:text-blue-100/80">
+            CC BY-SA 4.0
+          </a>
+          , cropped.
+        </p>
       </div>
     </footer>
   );

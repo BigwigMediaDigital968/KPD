@@ -16,6 +16,7 @@ import Nav from "./Nav";
 import Hero from "./Hero";
 import LatestLaunches from "./LatestLaunches";
 import NewLaunches from "./NewLaunches";
+import DehradunIntro from "./DehradunIntro";
 import FeaturedProjects from "./FeaturedProjects";
 import Testimonials from "./Testimonial";
 import FAQSection from "./Faq";
@@ -329,6 +330,9 @@ export default function HomePage() {
 
         {/* New Property Launches in Delhi */}
         <NewLaunches onEnquire={openEnquiry} />
+
+        {/* KPD Presence in Dehradun */}
+        <DehradunIntro onEnquire={openEnquiry} />
 
         {/* Delivered Projects */}
         <FeaturedProjects />
