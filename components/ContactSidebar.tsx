@@ -19,9 +19,11 @@ const ContactSidebar: React.FC = () => {
           {/* Collapse Button */}
           <button
             onClick={() => setIsOpen(false)}
+            aria-label="Collapse contact sidebar"
+            aria-expanded={isOpen}
             className="w-12 h-14 bg-black flex items-center justify-center text-white cursor-pointer"
           >
-            <FaArrowRight />
+            <FaArrowRight aria-hidden="true" />
           </button>
 
           {/* Contact Options */}
@@ -40,25 +42,29 @@ const ContactSidebar: React.FC = () => {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Chat on WhatsApp"
             className="w-12 h-14 bg-green-500 flex items-center justify-center text-white cursor-pointer"
           >
-            <FaWhatsapp />
+            <FaWhatsapp aria-hidden="true" />
           </a>
 
           <a
             href="tel:+919212717362"
+            aria-label="Call us"
             className="w-12 h-14 bg-black flex items-center justify-center text-white cursor-pointer"
           >
-            <FaPhoneAlt />
+            <FaPhoneAlt aria-hidden="true" />
           </a>
         </div>
       ) : (
         // Minimized version with only left-arrow
         <button
           onClick={() => setIsOpen(true)}
+          aria-label="Expand contact sidebar"
+          aria-expanded={isOpen}
           className="w-10 h-14 bg-black rounded-l-xl flex items-center justify-center text-white shadow-lg cursor-pointer"
         >
-          <FaArrowLeft />
+          <FaArrowLeft aria-hidden="true" />
         </button>
       )}
     </div>
