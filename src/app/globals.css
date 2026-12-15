@@ -176,51 +176,36 @@ select:disabled {
 }
 
 /* ── Motion: scroll reveal (set by components/useReveal.ts) ─────────── */
+/* Kept subtle: a short fade with a small lift for text, a plain fade for photos. */
 [data-rv="rise"] {
   opacity: 0;
-  translate: 0 28px;
+  translate: 0 12px;
 }
-/* The frame is observed; the photo inside it is what wipes open
-   (a clip-path on the observed element would hide it from the observer). */
 [data-rv="wipe"] img {
-  clip-path: inset(0 0 100% 0);
-  transform: scale(1.12);
+  opacity: 0;
 }
 [data-rv="rise"][data-rv-in] {
   opacity: 1;
   translate: 0 0;
   transition:
-    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--rv-delay, 0ms),
-    translate 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--rv-delay, 0ms);
+    opacity 450ms ease-out var(--rv-delay, 0ms),
+    translate 450ms ease-out var(--rv-delay, 0ms);
 }
 [data-rv="wipe"][data-rv-in] img {
-  clip-path: inset(0 0 0 0);
-  transform: scale(1);
-  transition:
-    clip-path 1100ms cubic-bezier(0.77, 0, 0.18, 1) var(--rv-delay, 0ms),
-    transform 1400ms cubic-bezier(0.22, 1, 0.36, 1) var(--rv-delay, 0ms);
+  opacity: 1;
+  transition: opacity 500ms ease-out var(--rv-delay, 0ms);
 }
 
 /* ── Motion: hero load-in ───────────────────────────────────────────── */
 @keyframes heroRise {
-  from { opacity: 0; translate: 0 32px; }
+  from { opacity: 0; translate: 0 12px; }
   to { opacity: 1; translate: 0 0; }
 }
-@keyframes heroOpen {
-  from { clip-path: inset(6% 4% 6% 4% round 36px); scale: 1.02; }
-  to { clip-path: inset(0 0 0 0 round 0); scale: 1; }
-}
-@keyframes heroDrift {
-  from { scale: 1.12; }
-  to { scale: 1; }
-}
-.hero-open { animation: heroOpen 1200ms cubic-bezier(0.77, 0, 0.18, 1) both; }
-.hero-drift { animation: heroDrift 2600ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 .hero-rise {
-  animation: heroRise 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(450ms + var(--i, 0) * 110ms);
+  animation: heroRise 500ms ease-out both;
+  animation-delay: calc(100ms + var(--i, 0) * 60ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-open, .hero-drift, .hero-rise { animation: none !important; }
+  .hero-rise { animation: none !important; }
 }

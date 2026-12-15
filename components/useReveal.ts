@@ -4,7 +4,7 @@ import { useEffect, type RefObject } from "react";
 /**
  * Scroll reveal for every section inside `root` except the first (the hero
  * has its own load-in). Headings, text, list items and buttons rise in;
- * photos wipe open. Elements already on screen when this runs are left alone
+ * photos fade in. Elements already on screen when this runs are left alone
  * (no flash), and nothing is hidden at all without JS or with reduced motion.
  */
 const TEXT = 'h2, h3, p, blockquote, dl > div, li, a[class*="rounded-full"], button[class*="rounded-full"], [data-reveal]';
@@ -29,7 +29,10 @@ export function useReveal(root: RefObject<HTMLElement | null>) {
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!("IntersectionObserver" in window)) return;
 
-    const sections = [...el.querySelectorAll<HTMLElement>("section")].slice(1);
+    // Sections marked data-no-reveal stay still
+    const sections = [...el.querySelectorAll<HTMLElement>("section")]
+      .slice(1)
+      .filter((s) => !s.hasAttribute("data-no-reveal"));
     const found = new Map<HTMLElement, "rise" | "wipe">();
     for (const s of sections) {
       s.querySelectorAll<HTMLElement>(TEXT).forEach((t) => found.set(t, "rise"));
@@ -67,7 +70,7 @@ export function useReveal(root: RefObject<HTMLElement | null>) {
             a.getBoundingClientRect().left - b.getBoundingClientRect().left)
           .forEach((t, i) => {
             io.unobserve(t);
-            const delay = Math.min(i, 6) * 80;
+            const delay = Math.min(i, 4) * 50;
             const play = (d: number) => {
               if (cancelled) return;
               t.style.setProperty("--rv-delay", `${d}ms`);
@@ -77,11 +80,11 @@ export function useReveal(root: RefObject<HTMLElement | null>) {
                 t.removeAttribute("data-rv");
                 t.removeAttribute("data-rv-in");
                 t.style.removeProperty("--rv-delay");
-              }, 1600 + d);
+              }, 700 + d);
             };
             const img = t.getAttribute("data-rv") === "wipe" ? t.querySelector("img") : null;
             if (!img) return play(delay);
-            // A photo only opens once it has loaded and decoded, so the wipe
+            // A photo only opens once it has loaded and decoded, so the fade
             // shows the picture rather than an empty frame.
             const start = performance.now();
             imageReady(img).then(() => {

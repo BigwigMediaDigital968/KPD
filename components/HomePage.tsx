@@ -108,7 +108,7 @@ function CountUp({ value }: { value: string }) {
       io.disconnect();
       const start = performance.now();
       const tick = (now: number) => {
-        const t = Math.min((now - start) / 1600, 1);
+        const t = Math.min((now - start) / 1000, 1);
         const eased = 1 - Math.pow(1 - t, 4);
         setText(Math.round(target * eased).toLocaleString("en-IN") + suffix);
         if (t < 1) requestAnimationFrame(tick);
@@ -296,7 +296,7 @@ export default function HomePage() {
         </section>
 
         {/* ── Our Property Services — catalog row ────────────────────── */}
-        <section className="py-12 md:py-16 bg-white">
+        <section data-no-reveal className="py-12 md:py-16 bg-white">
           <div className="w-11/12 max-w-[88rem] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
             <div className="lg:col-span-3 flex flex-col">
               <h2 className={H2}>Our Property Services</h2>
@@ -340,12 +340,12 @@ export default function HomePage() {
                       alt={s.title}
                       fill
                       sizes="(min-width: 1024px) 22vw, (min-width: 640px) 44vw, 78vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="object-cover"
                     />
                   </div>
-                  <h3 className="mt-4 text-lg font-semibold text-gray-900 flex items-center gap-2">
+                  <h3 className="mt-4 text-lg font-semibold text-gray-900 flex items-center gap-2 group-hover:text-[var(--primary-color)]">
                     {s.title}
-                    <ArrowRight size={16} className="opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0" />
+                    <ArrowRight size={16} aria-hidden="true" />
                   </h3>
                   <p className="mt-1.5 text-sm text-gray-600 leading-relaxed">{s.text}</p>
                 </Link>
