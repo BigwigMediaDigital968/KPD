@@ -1,6 +1,7 @@
 "use client";
 import Image, { type StaticImageData } from "next/image";
 import { FaWhatsapp } from "react-icons/fa";
+import { WHATSAPP_URL } from "./whatsapp";
 
 interface ClosingBannerProps {
   title: string;
@@ -27,7 +28,7 @@ export default function ClosingBanner({ title, text, image, imageAlt, onEnquire 
               Enquire Now
             </button>
             <a
-              href="https://wa.me/919212717362"
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 font-semibold px-6 py-3.5 rounded-full bg-[#25D366] text-white hover:bg-[#1ebe5b] transition"

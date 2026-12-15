@@ -7,6 +7,7 @@ import {
   FaArrowLeft,
   FaPhoneAlt,
 } from "react-icons/fa";
+import { WHATSAPP_URL } from "./whatsapp";
 
 const ContactSidebar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(true);
@@ -36,7 +37,7 @@ const ContactSidebar: React.FC = () => {
           </a>
 
           <a
-            href="https://wa.me/+919212717362"
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="w-12 h-14 bg-green-500 flex items-center justify-center text-white cursor-pointer"

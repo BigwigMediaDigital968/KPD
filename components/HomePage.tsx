@@ -34,6 +34,7 @@ import svcBuy from "../assets/WhatsApp Image 2025-08-16 at 1.10.31 PM (6).jpeg";
 import svcSell from "../assets/7bc4232d-4d39-4869-97ff-543208aa7894.png";
 import svcCollab from "../assets/IMG-20211025-WA0006 (1).jpg";
 import ctaImage from "../assets/J-3-10_Elevation_View_2nd_Option (1).jpg";
+import { WHATSAPP_URL } from "./whatsapp";
 
 const H2 =
   "text-[28px] md:text-[42px] font-semibold tracking-[-0.015em] leading-[1.1] text-gray-900";
@@ -110,7 +111,7 @@ function PillCall({ light = false }: { light?: boolean }) {
 function PillWhatsApp() {
   return (
     <a
-      href="https://wa.me/919212717362"
+      href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
       className="inline-flex items-center justify-center gap-2 font-semibold px-6 py-3.5 rounded-full bg-[#25D366] text-white hover:bg-[#1ebe5b] transition"
@@ -420,7 +421,7 @@ export default function HomePage() {
         </div>
         <div className="w-1/2 bg-white text-green-500 text-center py-3 border-l border-white">
           <a
-            href="https://wa.me/+919212717362"
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full flex items-center justify-center gap-2"

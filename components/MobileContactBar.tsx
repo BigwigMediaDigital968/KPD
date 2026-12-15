@@ -1,4 +1,5 @@
 import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
+import { WHATSAPP_URL } from "./whatsapp";
 
 /** Fixed Call / WhatsApp bar shown on phones. */
 export default function MobileContactBar() {
@@ -12,7 +13,7 @@ export default function MobileContactBar() {
         Call Us
       </a>
       <a
-        href="https://wa.me/919212717362"
+        href={WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
         className="w-1/2 bg-white text-green-600 py-3 flex items-center justify-center gap-2 border-l border-white"

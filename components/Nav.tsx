@@ -15,6 +15,7 @@ import Image from "next/image";
 import logo from "../assets/logo.png";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { WHATSAPP_URL } from "./whatsapp";
 
 type NavLink =
   | { label: string; href: string; dropdown?: undefined }
@@ -311,7 +312,7 @@ const Navbar: React.FC = () => {
                 <Phone className="w-4 h-4" aria-hidden="true" /> Call
               </a>
               <a
-                href={`https://wa.me/${PHONE.replace("+", "")}`}
+                href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 bg-[#25D366] text-white font-semibold py-3 rounded-full"

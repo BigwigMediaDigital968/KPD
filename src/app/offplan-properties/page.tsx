@@ -9,6 +9,7 @@ import PopupForm from "../../../components/PopUpForm";
 import Image from "next/image";
 import ContactSidebar from "../../../components/ContactSidebar";
 import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
+import { WHATSAPP_URL } from "../../../components/whatsapp";
 
 interface Property {
   _id: string;
@@ -313,7 +314,7 @@ flexible payment plans and high ROI. Ideal for early-stage property investors."
         </div>
         <div className="w-1/2 bg-white text-green-500 text-center py-3 border-l border-white">
           <a
-            href="https://wa.me/+919212717362"
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full flex items-center justify-center gap-2"

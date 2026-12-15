@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Plus, ChevronDown } from "lucide-react";
 import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import { faqs } from "./faqData";
+import { WHATSAPP_URL } from "./whatsapp";
 
 export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -44,7 +45,7 @@ export default function FAQSection() {
                   <FaPhoneAlt size={14} /> Call Now
                 </a>
                 <a
-                  href="https://wa.me/919212717362"
+                  href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 bg-white/15 text-white font-semibold px-5 py-2.5 rounded-full hover:bg-white/25 transition"

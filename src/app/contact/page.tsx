@@ -7,6 +7,7 @@ import Navbar from "../../../components/Nav";
 import ContactSidebar from "../../../components/ContactSidebar";
 import MobileContactBar from "../../../components/MobileContactBar";
 import ContactForm from "../../../components/ContactForm";
+import { WHATSAPP_URL } from "../../../components/whatsapp";
 
 const offices = [
   {
@@ -110,7 +111,7 @@ support."
               </li>
               <li>
                 <a
-                  href="https://wa.me/919212717362"
+                  href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex h-full flex-col justify-between gap-6 rounded-[20px] bg-[#25D366] p-6 text-white hover:bg-[#1ebe5b] transition"

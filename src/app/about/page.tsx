@@ -16,6 +16,7 @@ import heroImg from "../../../assets/J-3-10_Elevation_View_2nd_Option (1).jpg";
 import storyA from "../../../assets/C-829a_Elevation_View (1).jpg";
 import storyB from "../../../assets/WhatsApp Image 2025-08-16 at 1.10.32 PM (2).jpeg";
 import ctaImage from "../../../assets/b3deed47-828c-4629-b6d5-acf5e4b88dbd.jpeg";
+import { WHATSAPP_URL } from "../../../components/whatsapp";
 
 const H2 = "text-[28px] md:text-[42px] tracking-[-0.015em] leading-[1.1] text-gray-900";
 
@@ -299,7 +300,7 @@ offering transparent property solutions, expert guidance, and reliable market in
                   Enquire Now
                 </button>
                 <a
-                  href={`https://wa.me/${PHONE.replace("+", "")}`}
+                  href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 font-semibold px-6 py-3.5 rounded-full bg-[#25D366] text-white hover:bg-[#1ebe5b] transition"
@@ -334,7 +335,7 @@ offering transparent property solutions, expert guidance, and reliable market in
         </div>
         <div className="w-1/2 bg-white text-green-500 text-center py-3 border-l border-white">
           <a
-            href={`https://wa.me/${PHONE.replace("+", "")}`}
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full flex items-center justify-center gap-2"
