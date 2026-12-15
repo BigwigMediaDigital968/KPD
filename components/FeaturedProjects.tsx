@@ -28,7 +28,7 @@ const FeaturedProjects: React.FC = () => {
         {/* Heading row */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 md:gap-6 mb-6 md:mb-8">
           <div className="max-w-xl">
-            <h2 className="text-3xl md:text-[42px] font-semibold tracking-tight leading-[1.1] text-gray-900">
+            <h2 className="text-3xl md:text-[42px] font-semibold tracking-[-0.015em] leading-[1.1] text-gray-900">
               Delivered Projects
             </h2>
             <p className="mt-3 text-gray-600 leading-relaxed">

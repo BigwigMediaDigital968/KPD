@@ -22,7 +22,7 @@ export default function FAQSection() {
         {/* Left — heading + contact card */}
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
-            <h2 className="text-3xl md:text-[42px] font-semibold tracking-tight leading-[1.1] text-gray-900">
+            <h2 className="text-3xl md:text-[42px] font-semibold tracking-[-0.015em] leading-[1.1] text-gray-900">
               Frequently Asked Questions
             </h2>
             <p className="text-gray-600 leading-relaxed mt-3 md:mt-5 max-w-md">

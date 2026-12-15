@@ -35,7 +35,7 @@ import svcCollab from "../assets/IMG-20211025-WA0006 (1).jpg";
 import ctaImage from "../assets/J-3-10_Elevation_View_2nd_Option (1).jpg";
 
 const H2 =
-  "text-3xl md:text-[42px] font-semibold tracking-tight leading-[1.1] text-gray-900";
+  "text-[28px] md:text-[42px] font-semibold tracking-[-0.015em] leading-[1.1] text-gray-900";
 
 const whyKpd = [
   { icon: Target, title: "Need-based suggestions", text: "We shortlist options that fit your budget, location, and purpose." },
@@ -173,7 +173,7 @@ export default function HomePage() {
     <div>
       <Nav />
 
-      <main ref={mainRef} className="font-[family-name:var(--font-geist-sans)] text-gray-900">
+      <main ref={mainRef} className="text-gray-900">
         <Hero onEnquire={openEnquiry} />
 
         {/* ── Our Story — photo mosaic + statement ───────────────────── */}
@@ -215,7 +215,7 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <p className="mt-5 md:mt-8 text-xl md:text-[32px] font-medium tracking-tight leading-[1.2] text-gray-900">
+              <p className="mt-5 md:mt-8 text-xl md:text-[32px] font-medium tracking-[-0.015em] leading-[1.2] text-gray-900">
                 Our work is simple: we help you buy, sell, and collaborate.
               </p>
               <Link
@@ -247,7 +247,7 @@ export default function HomePage() {
                 {stats.map((s) => (
                   <div key={s.label}>
                     <dt className="sr-only">{s.label}</dt>
-                    <dd className="text-4xl md:text-5xl font-semibold tracking-tight text-[#0b2a5e]"><CountUp value={s.value} /></dd>
+                    <dd className="text-4xl md:text-5xl font-semibold tracking-[-0.015em] text-[#0b2a5e]"><CountUp value={s.value} /></dd>
                     <dd className="mt-1.5 text-sm text-gray-500">{s.label}</dd>
                   </div>
                 ))}
@@ -275,7 +275,7 @@ export default function HomePage() {
           <div className="w-11/12 max-w-[88rem] mx-auto">
             <div className="rounded-[24px] bg-[#0b2a5e] text-white p-6 md:px-8 md:py-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
               <div className="max-w-2xl">
-                <h3 className="text-xl md:text-2xl font-semibold tracking-tight">Not Sure Where to Begin?</h3>
+                <h3 className="text-xl md:text-2xl font-semibold tracking-[-0.015em]">Not Sure Where to Begin?</h3>
                 <p className="mt-1.5 text-blue-50/80 leading-relaxed">
                   Share your budget and preferred area. A property dealer in
                   Delhi from our team will help you shortlist the right options.
@@ -411,7 +411,7 @@ export default function HomePage() {
         <section className="bg-white pb-16 md:pb-20">
           <div className="w-11/12 max-w-[88rem] mx-auto relative overflow-hidden rounded-[28px] md:rounded-[36px] bg-[#0b2a5e] text-white grid grid-cols-1 lg:grid-cols-2">
             <div className="relative p-8 md:p-12 lg:p-14 flex flex-col justify-center">
-              <h2 className="text-3xl md:text-[42px] font-semibold tracking-tight leading-[1.1]">
+              <h2 className="text-[28px] md:text-[42px] font-semibold tracking-[-0.015em] leading-[1.1]">
                 Ready to Make Your Property Move?
               </h2>
               <p className="mt-4 text-blue-50/80 text-lg leading-relaxed max-w-md">

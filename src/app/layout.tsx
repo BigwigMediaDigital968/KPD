@@ -1,16 +1,21 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Noto_Serif, Manrope } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
 import ScrollToTopButton from "../../components/ScrollToTopButton";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Site typefaces: Noto Serif for headings, Manrope for text
+const notoSerif = Noto_Serif({
+  variable: "--font-noto-serif",
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["wdth"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export default function RootLayout({
@@ -56,7 +61,7 @@ export default function RootLayout({
       </head>
 
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${notoSerif.variable} ${manrope.variable} ${manrope.className} [&_:is(h1,h2,h3)]:font-[family-name:var(--font-noto-serif)] [&_:is(h1,h2,h3)]:font-medium antialiased`}
       >
         {children}
 

@@ -50,7 +50,7 @@ const LatestLaunches: React.FC = () => {
 
           {/* Centre statement */}
           <div className="col-span-2 lg:col-span-1 order-last lg:order-none text-center lg:self-center mt-4 lg:mt-0 max-w-xl mx-auto">
-            <h2 className="text-3xl md:text-[42px] font-semibold tracking-tight leading-[1.1] text-gray-900">
+            <h2 className="text-3xl md:text-[42px] font-semibold tracking-[-0.015em] leading-[1.1] text-gray-900">
               Featured Flats, Plots and Shops
             </h2>
             <p className="mt-4 text-gray-600 leading-relaxed">

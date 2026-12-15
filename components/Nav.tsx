@@ -71,7 +71,7 @@ const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50 bg-white font-[family-name:var(--font-geist-sans)] transition-shadow duration-300 ${
+      className={`fixed top-0 left-0 w-full z-50 bg-white transition-shadow duration-300 ${
         scrolled || menuOpen ? "shadow-[0_8px_24px_-12px_rgba(11,42,94,0.25)]" : ""
       }`}
     >

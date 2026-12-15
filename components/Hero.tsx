@@ -30,7 +30,7 @@ const Hero: React.FC<HeroProps> = ({ onEnquire }) => {
             <p className="hero-rise text-sm md:text-base text-blue-100/90" style={{ "--i": 0 } as React.CSSProperties}>
               Khalsa Property Dealers · 24+ years in Delhi &amp; Gurgaon
             </p>
-            <h1 style={{ "--i": 1 } as React.CSSProperties} className="hero-rise mt-4 text-[30px] md:text-4xl lg:text-[50px] font-semibold tracking-tight leading-[1.05]">
+            <h1 style={{ "--i": 1 } as React.CSSProperties} className="hero-rise mt-4 text-[30px] md:text-4xl lg:text-[50px] font-semibold tracking-[-0.015em] leading-[1.05]">
               Find Your Perfect Space with a Trusted Property Dealer in Delhi
             </h1>
             <p style={{ "--i": 2 } as React.CSSProperties} className="hero-rise mt-5 text-base md:text-lg text-blue-50/85 leading-relaxed max-w-xl">
