@@ -118,12 +118,12 @@ export default function ContactForm({ onDone, autoFocus, compact }: ContactFormP
               value={formData.message}
               onChange={handleChange}
               rows={compact ? 3 : 4}
-              minLength={50}
+              minLength={25}
               required
               className={`${field} resize-y`}
             />
             <p id={hintId} className="mt-1.5 text-xs text-gray-500">
-              At least 50 characters ({formData.message.length}/50)
+              At least 25 characters ({formData.message.length}/25)
             </p>
           </div>
           <button
